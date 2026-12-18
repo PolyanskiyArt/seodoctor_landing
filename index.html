@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alderwork SEO Crawler &amp; AI Auditor</title>
+<meta name="description" content="Alderwork SEO Crawler &amp; AI Auditor — scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready meta tags and Schema.org with local AI. Annual license with updates.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8fafc">
+<style>
+:root{
+  /* Light premium palette */
+  --bg:#f8fafc;                 /* page background */
+  --surface:#ffffff;            /* sections */
+  --card:#ffffff;               /* cards */
+  --border:#e2e8f0;             /* 1px card border */
+  --border-strong:#cbd5e1;
+  --accent:#0d9488;             /* emerald-teal */
+  --accent-2:#0f766e;
+  --accent-soft:rgba(13,148,136,.10);
+  --accent-glow:rgba(13,148,136,.22);
+  --text:#0f172a;               /* headings / primary */
+  --heading:#0f172a;
+  --muted:#475569;              /* descriptions */
+  --muted-2:#94a3b8;
+  --danger:#dc2626;
+  --radius:16px;
+  --font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 10px 30px -10px rgba(15,23,42,.08);     /* airy soft shadow */
+  --shadow-lg:0 24px 60px -20px rgba(15,23,42,.18);
+  --maxw:1180px;
+  /* inner dark app (screenshot) palette — stays dark inside light frame */
+  --app-bg:#0b1120;
+  --app-card:#111827;
+  --app-border:rgba(255,255,255,.08);
+  --app-text:#e6edf3;
+  --app-muted:#9aa7b4;
+  --app-accent:#14b8a6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1000px 520px at 12% -8%, rgba(13,148,136,.06), transparent 60%),
+    radial-gradient(900px 520px at 100% 4%, rgba(13,148,136,.04), transparent 55%);
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-2)}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section{padding:84px 0;background:var(--surface);border-top:1px solid var(--border)}
+section:first-of-type{border-top:none}
+h1,h2,h3{line-height:1.18;letter-spacing:-.02em;font-weight:800;color:var(--heading)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:14px}
+.section-sub{color:var(--muted);max-width:760px;margin-bottom:42px;font-size:1.05rem}
+.eyebrow{display:inline-block;color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-weight:700;font-size:1rem;
+  padding:14px 24px;border-radius:12px;border:1px solid transparent;
+  cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
+  white-space:nowrap;line-height:1.1;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 28px var(--accent-glow)}
+.btn-primary:hover{box-shadow:0 14px 38px var(--accent-glow);color:#fff}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.btn-block{width:100%}
+.btn-lg{padding:16px 30px;font-size:1.08rem}
+
+/* Header */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--heading);font-size:1.06rem;letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:9px;flex:0 0 auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;box-shadow:0 6px 16px var(--accent-glow)}
+.nav-links{display:flex;gap:26px;margin-left:8px}
+.nav-links a{color:var(--muted);font-weight:600;font-size:.95rem;transition:color .15s ease}
+.nav-links a:hover{color:var(--heading)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-dl{display:inline-flex}
+.nav-toggle{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;width:42px;height:42px;cursor:pointer;color:var(--text);align-items:center;justify-content:center}
+.nav-toggle svg{width:22px;height:22px}
+
+/* Language switcher */
+.langs{display:inline-flex;align-items:center;background:#f1f5f9;border:1px solid var(--border);border-radius:11px;padding:3px;gap:2px}
+.langs button{font-family:inherit;font-weight:700;font-size:.82rem;letter-spacing:.02em;color:var(--muted);background:transparent;border:none;cursor:pointer;padding:6px 11px;border-radius:8px;transition:all .15s ease;min-width:38px}
+.langs button:hover{color:var(--heading)}
+.langs button.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px var(--accent-glow)}
+.langs-sep{color:var(--muted-2);font-size:.8rem;user-select:none}
+
+/* Hero */
+.hero{padding-top:70px;padding-bottom:30px;text-align:center;background:var(--surface)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);border:1px solid rgba(13,148,136,.28);color:var(--accent-2);font-weight:600;font-size:.86rem;padding:8px 16px;border-radius:999px;margin-bottom:26px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);max-width:960px;margin:0 auto 20px;color:var(--heading)}
+.hero h1 .grad{background:linear-gradient(120deg,#14b8a6,var(--accent) 55%,#0f766e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero-sub{color:var(--muted);font-size:clamp(1.02rem,1.8vw,1.22rem);max-width:780px;margin:0 auto 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:54px}
+
+/* Mockup — macOS window frame */
+.mockup{max-width:1000px;margin:0 auto;border-radius:16px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-lg);overflow:hidden;position:relative}
+.mockup-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#f1f5f9;border-bottom:1px solid var(--border)}
+.mockup-bar .dots{display:flex;gap:7px}
+.mockup-bar .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.mockup-bar .dots i:nth-child(1){background:#ff5f57}
+.mockup-bar .dots i:nth-child(2){background:#febc2e}
+.mockup-bar .dots i:nth-child(3){background:#28c840}
+.mockup-bar .addr{margin-left:12px;font-size:.8rem;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:8px;padding:5px 12px;flex:1;max-width:420px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot{position:relative;aspect-ratio:16/9;background:var(--app-bg)}
+.shot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;z-index:2}
+.shot-img.loaded{opacity:1}
+.shot-fallback{position:absolute;inset:0;z-index:1;display:flex;background:var(--app-bg)}
+
+/* CSS fallback mockup (dark app inside light frame) */
+.fb{display:flex;width:100%;height:100%;font-size:11px;color:var(--app-text)}
+.fb-side{width:22%;min-width:120px;background:#0d1424;border-right:1px solid var(--app-border);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.fb-side .fb-logo{display:flex;align-items:center;gap:7px;color:#fff;font-weight:800;margin-bottom:8px}
+.fb-side .fb-logo i{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--app-accent),#0d9488);display:block}
+.fb-nav{color:var(--app-muted);padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.05);min-height:24px}
+.fb-nav.active{background:rgba(20,184,166,.16);color:#5eead4}
+.fb-main{flex:1;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--app-bg)}
+.fb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fb-search{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--app-border);border-radius:8px;padding:7px 11px;color:#6b7684;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-pill{background:var(--app-accent);color:#04211d;font-weight:800;padding:6px 12px;border-radius:8px;white-space:nowrap;min-width:54px;min-height:24px}
+.fb-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fb-card{background:var(--app-card);border:1px solid var(--app-border);border-radius:10px;padding:10px}
+.fb-card .k{color:#6b7684;font-size:9px;text-transform:uppercase;letter-spacing:.05em;min-height:11px}
+.fb-card .v{color:#fff;font-weight:800;font-size:15px;margin-top:3px}
+.fb-card .v.ok{color:var(--app-accent)}
+.fb-card .v.bad{color:#f87171}
+.fb-table{flex:1;background:var(--app-card);border:1px solid var(--app-border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.fb-row{display:grid;grid-template-columns:1.4fr .8fr .6fr .6fr;gap:8px;padding:7px 11px;border-bottom:1px solid var(--app-border);align-items:center}
+.fb-row.head{color:#6b7684;font-size:9px;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.02)}
+.fb-row .u{color:#cdd6e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-tag{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;text-align:center}
+.fb-tag.ok{background:rgba(20,184,166,.16);color:#5eead4}
+.fb-tag.bad{background:rgba(248,113,113,.16);color:#fca5a5}
+.fb-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.fb-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--app-accent),#5eead4);border-radius:3px}
+.fb-bar i.w78{width:78%}
+.shot-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px 14px;font-size:.78rem;color:#e2e8f0;background:linear-gradient(transparent,rgba(11,17,32,.85));pointer-events:none}
+
+/* Cards / grid */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.card:hover{border-color:rgba(13,148,136,.45);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.grid-3x2{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid rgba(13,148,136,.25);margin-bottom:16px;color:var(--accent)}
+.benefit-icon svg{width:24px;height:24px}
+.benefit h3{font-size:1.12rem;margin-bottom:8px;color:var(--heading)}
+.benefit p{color:var(--muted);font-size:.96rem}
+code.kw{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;color:var(--accent-2);background:var(--accent-soft);border:1px solid rgba(13,148,136,.18);border-radius:6px;padding:1px 6px}
+
+/* Comparison table */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--border);font-size:.95rem}
+thead th{background:#f1f5f9;color:var(--heading);font-weight:700}
+thead th.us{color:var(--accent)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fafc}
+td.feat{color:var(--text);font-weight:600}
+td.us{background:var(--accent-soft)}
+.cell-yes{color:var(--accent);font-weight:800}
+.cell-no{color:var(--danger);font-weight:800}
+.cell-mid{color:#d97706;font-weight:800}
+.col-us{box-shadow:inset 0 0 0 1px rgba(13,148,136,.25)}
+.th-sub{color:var(--muted);font-weight:600;display:block}
+
+/* Download */
+.dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dl-btn{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 22px}
+.dl-os{font-size:1.1rem;color:var(--heading);font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.dl-os svg{width:26px;height:26px;flex:0 0 auto}
+.dl-sub{color:var(--muted);font-size:.88rem}
+.dl-note{text-align:center;color:var(--muted);margin-top:26px;font-size:.95rem}
+
+/* Report link */
+.report-link-wrap{text-align:center;margin-top:22px}
+.report-link{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:1rem;padding:12px 18px;border:1px solid rgba(13,148,136,.28);border-radius:12px;background:var(--accent-soft);transition:all .2s ease}
+.report-link:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--accent-glow);color:var(--accent-2)}
+.report-link-icon{font-size:1.1rem;line-height:1}
+
+/* Footer brand */
+.footer-left{display:flex;flex-direction:column;gap:4px}
+.footer-brand{color:var(--heading);font-weight:800;font-size:.98rem}
+.footer-by{color:var(--muted);font-size:.88rem}
+.footer-by a{font-weight:700}
+.footer-domain{color:var(--muted-2)}
+.footer-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.price{display:flex;flex-direction:column;position:relative}
+.price.popular{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(13,148,136,.18)}
+.popular-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;font-size:.78rem;padding:5px 14px;border-radius:999px;box-shadow:0 6px 18px var(--accent-glow);white-space:nowrap}
+.price h3{font-size:1.25rem;color:var(--heading)}
+.price .amount{font-size:2.6rem;font-weight:900;color:var(--heading);margin:10px 0 2px;letter-spacing:-.02em;line-height:1.1}
+.price .amount .per{display:block;font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
+.price-rub{color:var(--muted);font-size:.95rem;font-weight:600;margin-top:4px;min-height:1.2em}
+.price-note{color:var(--muted);font-size:.84rem;line-height:1.45;margin:10px 0 16px;min-height:44px}
+.price .tagline{color:var(--muted);font-size:.92rem;margin-bottom:20px;min-height:22px}
+.price ul{list-style:none;margin:0 0 24px;display:flex;flex-direction:column;gap:11px;flex:1}
+.price li{position:relative;padding-left:28px;color:var(--text);font-size:.94rem}
+.price li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--accent-soft);border:1px solid rgba(13,148,136,.35)}
+.price li::after{content:"✓";position:absolute;left:3px;top:5px;font-size:.72rem;color:var(--accent);font-weight:900}
+.price .btn{margin-top:auto}
+
+/* Cross promo */
+.crosspromo{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(13,148,136,.08),rgba(15,118,110,.04));border:1px solid var(--border-strong);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow)}
+.crosspromo-text{font-size:1.05rem;color:var(--text);max-width:820px}
+.crosspromo-link{font-weight:800;color:var(--accent);border-bottom:1px solid rgba(13,148,136,.4)}
+.crosspromo-link:hover{color:var(--heading);border-color:var(--heading)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:860px}
+details.faq{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden;transition:border-color .2s ease;box-shadow:var(--shadow)}
+details.faq[open]{border-color:rgba(13,148,136,.45)}
+details.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;color:var(--heading);display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--accent);font-weight:900;font-size:1.4rem;transition:transform .2s ease;flex:0 0 auto}
+details.faq[open] summary::after{transform:rotate(45deg)}
+.faq-body{padding:0 22px 20px;color:var(--muted);font-size:.96rem}
+
+/* Footer */
+footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:.9rem;background:var(--bg)}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* Responsive */
+@media (max-width:1100px){
+  .dl-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .grid-3x2{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--border);padding:18px 20px;gap:14px}
+  .nav-toggle{display:inline-flex}
+  .nav-dl{display:none}
+  .nav-inner{gap:10px}
+  .nav-right{gap:8px}
+  .brand{font-size:.95rem}
+  .brand-mark{width:30px;height:30px;font-size:.9rem}
+  .langs button{padding:5px 7px;min-width:30px;font-size:.78rem}
+  .langs-sep{display:none}
+  section{padding:64px 0}
+  .fb-cards{grid-template-columns:repeat(2,1fr)}
+  .fb-side{display:none}
+}
+@media (max-width:560px){
+  .grid-3x2{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .nav-right{gap:8px}
+  .langs{padding:2px}
+  .langs button{padding:6px 6px;min-width:28px;font-size:.74rem}
+  .brand-name{display:none}
+  .fb-cards{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">К содержимому</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Alderwork SEO Crawler home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Alderwork SEO Crawler</span>
+    </a>
+
+    <nav class="nav-links" id="navMenu" aria-label="Main">
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#comparison" data-i18n="nav.comparison">Сравнение</a>
+      <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" class="active" aria-pressed="true">RU</button>
+        <span class="langs-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <span class="langs-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <span class="langs-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <span class="langs-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+      <a class="btn btn-primary nav-dl" href="#download" data-i18n="nav.download">Скачать бесплатно</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu" data-i18n-attr="aria-label:nav.menu" data-i18n-label="nav.menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <span class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">100% локально • Windows, macOS, Linux • Годовая лицензия с обновлениями</span></span>
+    <h1 data-i18n="hero.title">Профессиональный SEO-краулер и AI-аудитор сайта — без облачных подписок за $250/год</h1>
+    <p class="hero-sub" data-i18n="hero.subtitle">Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">⬇️ Скачать бесплатно (Демо до 25 стр.)</a>
+      <a class="btn btn-ghost btn-lg" href="#pricing" data-i18n="hero.ctaBuy">🔑 Купить годовую лицензию (от $29/год)</a>
+    </div>
+
+    <div class="mockup" aria-hidden="false">
+      <div class="mockup-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="addr">Alderwork SEO Crawler &amp; AI Auditor — example.com</span>
+      </div>
+      <div class="shot" id="shotFrame">
+        <div class="shot-fallback" id="shotFallback">
+          <div class="fb" aria-hidden="true">
+            <div class="fb-side">
+              <div class="fb-logo"><i></i><span>Alderwork SEO</span></div>
+              <div class="fb-nav active"></div>
+              <div class="fb-nav"></div>
+              <div class="fb-nav"></div>
+              <div class="fb-nav"></div>
+              <div class="fb-nav"></div>
+            </div>
+            <div class="fb-main">
+              <div class="fb-top">
+                <div class="fb-search">https://example.com</div>
+                <div class="fb-pill"></div>
+              </div>
+              <div class="fb-cards">
+                <div class="fb-card"><div class="k"></div><div class="v">1 248</div></div>
+                <div class="fb-card"><div class="k"></div><div class="v bad">7</div></div>
+                <div class="fb-card"><div class="k"></div><div class="v bad">23</div></div>
+                <div class="fb-card"><div class="k"></div><div class="v ok">14</div></div>
+              </div>
+              <div class="fb-table">
+                <div class="fb-row head"><span>URL</span><span></span><span>PR</span><span>Inlinks</span></div>
+                <div class="fb-row"><span class="u">/catalog/seo-tools</span><span><span class="fb-tag ok">200</span></span><span>4.2</span><span>38</span></div>
+                <div class="fb-row"><span class="u">/blog/seo-guide</span><span><span class="fb-tag ok">200</span></span><span>3.1</span><span>51</span></div>
+                <div class="fb-row"><span class="u">/old-page</span><span><span class="fb-tag bad">404</span></span><span>0.4</span><span>2</span></div>
+                <div class="fb-row"><span class="u">/services/audit</span><span><span class="fb-tag ok">200</span></span><span>5.7</span><span>64</span></div>
+              </div>
+              <div class="fb-bar"><i class="w78"></i></div>
+            </div>
+          </div>
+        </div>
+        <img class="shot-img" id="shotImg"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E"
+             data-src="assets/screenshot.png"
+             alt="" decoding="async">
+        <div class="shot-cap" data-i18n="hero.shotCaption">Живой интерфейс Alderwork SEO Crawler &amp; AI Auditor</div>
+      </div>
+    </div>
+    <p class="report-link-wrap"><a class="report-link" href="assets/sample-report.html" target="_blank" rel="noopener"><span class="report-link-icon" aria-hidden="true">👁</span> <span data-i18n="hero.reportLink">Посмотреть пример клиентского отчёта</span></a></p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="features">
+  <div class="container">
+    <div class="eyebrow" data-i18n="benefits.eyebrow">Возможности</div>
+    <h2 data-i18n="benefits.title">6 главных выгод для сеошника и владельца сайта</h2>
+    <p class="section-sub" data-i18n="benefits.subtitle">Всё, что нужно для глубокого аудита и роста органики — локально, быстро и без подписок.</p>
+    <div class="grid-3x2">
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        </div>
+        <h3 data-i18n="b1.title">Многопоточный краулер до 50 000 страниц</h3>
+        <p data-i18n="b1.desc">+ Inlinks и глубина кликов</p>
+      </article>
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg>
+        </div>
+        <h3 data-i18n="b2.title">Умный поиск точек роста</h3>
+        <p data-i18n="b2.desc">страницы-сироты (Orphan), Internal PageRank и детектор каннибализации</p>
+      </article>
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7a5 5 0 0 1 0-10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <h3 data-i18n="b3.title">Поиск доноров для внутренней перелинковки</h3>
+        <p data-i18n="b3.desc">и валидатор hreflang</p>
+      </article>
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5 10.1 10.9 5.5 9l4.6-1.4z"/><path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        </div>
+        <h3 data-i18n="b4.title">Готовые SEO-правки в 1 клик через локальный ИИ (Ollama)</h3>
+        <p data-i18n="b4.desc">&lt;title&gt;, &lt;meta description&gt; и Schema.org JSON-LD</p>
+      </article>
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+        </div>
+        <h3 data-i18n="b5.title">Пакетная проверка списка URL (List Mode)</h3>
+        <p data-i18n="b5.desc">парсер по CSS-селекторам и граф структуры сайта</p>
+      </article>
+
+      <article class="card benefit">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </div>
+        <h3 data-i18n="b6.title">Брендированные HTML/PDF-отчёты для клиентов</h3>
+        <p data-i18n="b6.desc">Excel (.xlsx), чистый sitemap.xml и сравнение «Было → Стало»</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="eyebrow" data-i18n="compare.eyebrow">Сравнение</div>
+    <h2 data-i18n="compare.title">Честное сравнение с конкурентами</h2>
+    <p class="section-sub" data-i18n="compare.subtitle">Экономия до $200+ каждый год по сравнению со Screaming Frog или облачными сервисами с помесячной оплатой, плюс локальный ИИ и лёгкий Go-движок.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="compare.colFeature">Параметр</th>
+            <th class="us col-us" data-i18n="compare.colUs">Alderwork SEO Crawler ($29–$59 / год)</th>
+            <th>Screaming Frog <span class="th-sub" data-i18n="compare.sf">($259/год)</span></th>
+            <th>Netpeak Spider <span class="th-sub" data-i18n="compare.ns">($312+/год)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat" data-i18n="compare.rowPrice">Цена в год</td>
+            <td class="us col-us" data-i18n="compare.priceUs">$29–$59 / год (2 490–4 990 ₽ / год)</td>
+            <td data-i18n="compare.priceSF">$259 / год</td>
+            <td data-i18n="compare.priceNS">$312+ / год</td>
+          </tr>
+          <tr>
+            <td class="feat" data-i18n="compare.rowRam">Потребление ОЗУ</td>
+            <td class="us col-us" data-i18n="compare.ramUs">15 МБ (Go)</td>
+            <td data-i18n="compare.ramSF">4–8 ГБ (Java)</td>
+            <td data-i18n="compare.ramNS">4–8 ГБ (Java)</td>
+          </tr>
+          <tr>
+            <td class="feat" data-i18n="compare.rowAi">Встроенный локальный ИИ без платы за токены</td>
+            <td class="us col-us"><span class="cell-yes">✓</span></td>
+            <td><span class="cell-no">✗</span></td>
+            <td><span class="cell-no">✗</span></td>
+          </tr>
+          <tr>
+            <td class="feat" data-i18n="compare.rowCannibal">Детектор каннибализации</td>
+            <td class="us col-us"><span class="cell-yes">✓</span></td>
+            <td><span class="cell-no">✗</span></td>
+            <td><span class="cell-no">✗</span></td>
+          </tr>
+          <tr>
+            <td class="feat" data-i18n="compare.rowLinks">Подбор перелинковки (доноры)</td>
+            <td class="us col-us"><span class="cell-yes">✓</span></td>
+            <td><span class="cell-no">✗</span></td>
+            <td><span class="cell-mid">~</span></td>
+          </tr>
+          <tr>
+            <td class="feat" data-i18n="compare.rowEase">Простота интерфейса</td>
+            <td class="us col-us"><span class="cell-yes">✓</span> <span data-i18n="compare.easeUs">Простой</span></td>
+            <td><span class="cell-mid">~</span> <span data-i18n="compare.easeSF">Средне</span></td>
+            <td><span class="cell-mid">~</span> <span data-i18n="compare.easeNS">Средне</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="container">
+    <div class="eyebrow" data-i18n="dl.eyebrow">Бесплатная демо-версия</div>
+    <h2 data-i18n="dl.title">Бесплатное скачивание демо-версии (Бесплатная демо-версия)</h2>
+    <p class="section-sub" data-i18n="dl.subtitle">Попробуйте полную мощь локально. Демо-версия — до 25 страниц.</p>
+    <div class="dl-grid">
+
+      <a class="card dl-btn" href="https://app.lava.top" id="dl-windows">
+        <span class="dl-os">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l8-1.1v7.3H3zM12 4.2l9-1.2v8.6h-9zM3 12.4h8v7.3l-8-1.1zM12 12.4h9v8.6l-9-1.2z"/></svg>
+          Windows (64-bit .exe)
+        </span>
+        <span class="dl-sub" data-i18n="dl.win">Windows 10/11 • 64-bit</span>
+        <span class="btn btn-primary btn-block" data-i18n="dl.btn">Скачать</span>
+      </a>
+
+      <a class="card dl-btn" href="https://app.lava.top" id="dl-macos-arm">
+        <span class="dl-os">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c.9-2.1.4-4.1.3-4.3-.1.1-2.6-1-2.6-3.5zM14.1 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.6-1.3z"/></svg>
+          <span data-i18n="dl.macArmLabel">macOS Apple Silicon (M1–M4)</span>
+        </span>
+        <span class="dl-sub" data-i18n="dl.macArm">macOS 11+ • ARM64</span>
+        <span class="btn btn-primary btn-block" data-i18n="dl.btn">Скачать</span>
+      </a>
+
+      <a class="card dl-btn" href="https://app.lava.top" id="dl-macos-intel">
+        <span class="dl-os">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c.9-2.1.4-4.1.3-4.3-.1.1-2.6-1-2.6-3.5zM14.1 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.6-1.3z"/></svg>
+          <span data-i18n="dl.macIntelLabel">macOS Intel</span>
+        </span>
+        <span class="dl-sub" data-i18n="dl.macIntel">macOS 11+ • Intel x86_64</span>
+        <span class="btn btn-primary btn-block" data-i18n="dl.btn">Скачать</span>
+      </a>
+
+      <a class="card dl-btn" href="https://app.lava.top" id="dl-linux">
+        <span class="dl-os">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.9-3.5 4.2 0 1.5.3 2.6-.7 3.9-1 1.3-2.4 2.8-2.4 5 0 2.6 1.9 3.4 3.3 3.6-.1.5-.4 1.4-.9 2.3H15.2c-.5-.9-.8-1.8-.9-2.3 1.4-.2 3.3-1 3.3-3.6 0-2.2-1.4-3.7-2.4-5-1-1.3-.7-2.4-.7-3.9C15.5 3.9 14.2 2 12 2zm-1.4 3.6c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zm2.8 0c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9z"/></svg>
+          Linux (x86_64)
+        </span>
+        <span class="dl-sub" data-i18n="dl.linux">AppImage • x86_64</span>
+        <span class="btn btn-primary btn-block" data-i18n="dl.btn">Скачать</span>
+      </a>
+
+    </div>
+    <p class="dl-note" data-i18n="dl.note">Не требует регистрации и карты — работает сразу после скачивания</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="eyebrow" data-i18n="pricing.eyebrow">Тарифы</div>
+    <h2 data-i18n="pricing.title">Простые тарифы — годовая лицензия</h2>
+    <p class="section-sub" data-i18n="pricing.subtitle">В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Цена в 5–8 раз ниже, чем у Screaming Frog или облачных сервисов с помесячной оплатой.</p>
+    <div class="price-grid">
+
+      <article class="card price">
+        <h3 data-i18n="p0.name">Бесплатный старт</h3>
+        <div class="amount">$0<span class="per" data-i18n="p0.per">бесплатно</span></div>
+        <div class="tagline" data-i18n="p0.tag">Попробуйте без риска</div>
+        <ul>
+          <li data-i18n="p0.f1">Аудит 1 страницы без лимита</li>
+          <li data-i18n="p0.f2">Краулер и проверка списка до 25 страниц</li>
+          <li data-i18n="p0.f3">Базовый аудит</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#download" data-i18n="p0.cta">Скачать бесплатно</a>
+      </article>
+
+      <article class="card price popular">
+        <span class="popular-badge" data-i18n="p1.badge">Популярный</span>
+        <h3 data-i18n="p1.name">Freelancer</h3>
+        <div class="amount" data-i18n="p1.price">$29 / год</div>
+        <div class="price-rub" data-i18n="p1.rub">2 490 ₽ / год</div>
+        <div class="price-note" data-i18n="pricing.note">Лицензия на 1 год (365 дней обновлений и поддержки)</div>
+        <div class="tagline" data-i18n="p1.tag">Для фрилансеров и владельцев сайтов</div>
+        <ul>
+          <li data-i18n="p1.f1">До 15 страниц</li>
+          <li data-i18n="p1.f2">Полная SEO-аналитика: каннибализация, перелинковка, hreflang</li>
+          <li data-i18n="p1.f3">История проверок и «Было → Стало»</li>
+          <li data-i18n="p1.f4">Чистые отчёты без водяных знаков</li>
+          <li data-i18n="p1.f5">1 ПК</li>
+        </ul>
+        <a class="btn btn-primary btn-block" id="buy-freelancer" href="https://app.lava.top" data-i18n="p1.cta">Купить за $29 / год</a>
+      </article>
+
+      <article class="card price">
+        <h3 data-i18n="p2.name">Agency</h3>
+        <div class="amount" data-i18n="p2.price">$59 / год</div>
+        <div class="price-rub" data-i18n="p2.rub">4 990 ₽ / год</div>
+        <div class="price-note" data-i18n="pricing.note">Лицензия на 1 год (365 дней обновлений и поддержки)</div>
+        <div class="tagline" data-i18n="p2.tag">Для студий и SEO-агентств</div>
+        <ul>
+          <li data-i18n="p2.f1">До 50 000 страниц</li>
+          <li data-i18n="p2.f2">Брендирование PDF-отчётов вашим логотипом/студией</li>
+          <li data-i18n="p2.f3">Кастомный парсер по CSS-селектору</li>
+          <li data-i18n="p2.f4">Копирование ТЗ для программиста в 1 клик</li>
+          <li data-i18n="p2.f5">До 3 ПК</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" id="buy-agency" href="https://app.lava.top" data-i18n="p2.cta">Купить за $59 / год</a>
+      </article>
+
+    </div>
+
+    <!-- CROSS PROMO -->
+    <div class="crosspromo">
+      <p class="crosspromo-text">
+        <span data-i18n="cross.text">Нужен также поток видеоконтента для YouTube, Shorts и соцсетей на автомате? Попробуйте наш второй продукт — </span><a class="crosspromo-link" href="/" id="crosspromo-link">AI Wave Studio</a>
+      </p>
+      <a class="btn btn-ghost" href="/" data-i18n="cross.cta">Перейти →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="eyebrow" data-i18n="faq.eyebrow">FAQ</div>
+    <h2 data-i18n="faq.title">Частые вопросы</h2>
+    <p class="section-sub" data-i18n="faq.subtitle">Коротко о главном. Не нашли ответа — напишите, поможем.</p>
+    <div class="faq-list">
+
+      <details class="faq">
+        <summary data-i18n="faq.q1">Нужна ли видеокарта (GPU)?</summary>
+        <div class="faq-body" data-i18n="faq.a1">Нет. Программа работает на любом процессоре. Краулинг и анализ выполняются локально на CPU, без видеокарты. Локальный ИИ (Ollama) может использовать GPU, если он есть, но не требует её.</div>
+      </details>
+
+      <details class="faq">
+        <summary data-i18n="faq.q2">Как работает годовая лицензия?</summary>
+        <div class="faq-body" data-i18n="faq.a2">Ключ активируется на 365 дней (годовая лицензия). В течение года все обновления программы бесплатны, включая адаптацию под изменения алгоритмов поисковиков и нейросетей. По истечении года можно продлить ключ в 1 клик или продолжать пользоваться бесплатной базовой версией. Лицензия привязывается к вашему ПК (1 ПК на Freelancer, до 3 ПК на Agency).</div>
+      </details>
+
+      <details class="faq">
+        <summary data-i18n="faq.q3">Нужен ли интернет?</summary>
+        <div class="faq-body" data-i18n="faq.a3">Для аудита сайтов в интернете — да, чтобы загрузить страницы сайта. Сама программа работает локально и не отправляет ваши данные в облако. ИИ-функции через Ollama работают полностью офлайн на вашем компьютере — без платных облачных API и оплаты за токены.</div>
+      </details>
+
+      <details class="faq">
+        <summary data-i18n="faq.q4">Чем отличается от Screaming Frog?</summary>
+        <div class="faq-body" data-i18n="faq.a4">Годовая подписка по цене в 5–8 раз ниже Screaming Frog ($259/год), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (15 МБ на Go против 4–8 ГБ на Java) и проще интерфейс. В подписку входят все обновления на 12 месяцев.</div>
+      </details>
+
+      <details class="faq">
+        <summary data-i18n="faq.q5">Как получить обновления?</summary>
+        <div class="faq-body" data-i18n="faq.a5">Обновления доступны бесплатно для действующих лицензий. Автоматической проверки обновлений пока нет: скачайте новую версию с страницы релизов и замените файл — переустановка не нужна, привязка лицензии сохраняется.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <span class="footer-brand">Alderwork SEO Crawler &amp; AI Auditor</span>
+      <span class="footer-by"><span data-i18n="footer.by">Продукт студии</span> <a href="https://alderwork.net" target="_blank" rel="noopener">Alderwork</a> <span class="footer-domain">(alderwork.net)</span></span>
+    </div>
+    <div class="footer-right">
+      <span class="footer-copy" data-i18n="footer.copy">© 2026 Alderwork • 100% локально</span>
+      <a href="#top" data-i18n="footer.top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+var I18N = {
+  ru: {
+    'meta.title':'Alderwork SEO Crawler & AI Auditor — профессиональный SEO-краулер и AI-аудитор сайта',
+    'meta.description':'Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API. Годовая лицензия с обновлениями.',
+    'nav.skip':'К содержимому',
+    'nav.features':'Возможности',
+    'nav.comparison':'Сравнение',
+    'nav.pricing':'Тарифы',
+    'nav.faq':'FAQ',
+    'nav.download':'Скачать бесплатно',
+    'nav.menu':'Меню',
+    'hero.badge':'100% локально • Windows, macOS, Linux • Годовая лицензия с обновлениями',
+    'hero.title':'Профессиональный SEO-краулер и AI-аудитор сайта — без облачных подписок за $250/год',
+    'hero.subtitle':'Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API',
+    'hero.ctaDownload':'⬇️ Скачать бесплатно (Демо до 25 стр.)',
+    'hero.ctaBuy':'🔑 Купить годовую лицензию (от $29/год)',
+    'hero.shotAlt':'Скриншот интерфейса Alderwork SEO Crawler & AI Auditor',
+    'hero.shotCaption':'Живой интерфейс Alderwork SEO Crawler & AI Auditor',
+    'hero.reportLink':'Посмотреть пример клиентского отчёта',
+    'benefits.eyebrow':'Возможности',
+    'benefits.title':'6 главных выгод для сеошника и владельца сайта',
+    'benefits.subtitle':'Всё, что нужно для глубокого аудита и роста органики — локально, быстро и без подписок.',
+    'b1.title':'Многопоточный краулер до 50 000 страниц',
+    'b1.desc':'+ Inlinks и глубина кликов',
+    'b2.title':'Умный поиск точек роста',
+    'b2.desc':'страницы-сироты (Orphan), Internal PageRank и детектор каннибализации',
+    'b3.title':'Поиск доноров для внутренней перелинковки',
+    'b3.desc':'и валидатор hreflang',
+    'b4.title':'Готовые SEO-правки в 1 клик через локальный ИИ (Ollama)',
+    'b4.desc':'<title>, <meta description> и Schema.org JSON-LD',
+    'b5.title':'Пакетная проверка списка URL (List Mode)',
+    'b5.desc':'парсер по CSS-селекторам и граф структуры сайта',
+    'b6.title':'Брендированные HTML/PDF-отчёты для клиентов',
+    'b6.desc':'Excel (.xlsx), чистый sitemap.xml и сравнение «Было → Стало»',
+    'compare.eyebrow':'Сравнение',
+    'compare.title':'Честное сравнение с конкурентами',
+    'compare.subtitle':'Экономия до $200+ каждый год по сравнению со Screaming Frog или облачными сервисами с помесячной оплатой, плюс локальный ИИ и лёгкий Go-движок. В годовую подписку входят все обновления на 12 месяцев.',
+    'compare.colFeature':'Параметр',
+    'compare.colUs':'Alderwork SEO Crawler ($29–$59 / год)',
+    'compare.sf':'($259/год)',
+    'compare.ns':'($312+/год)',
+    'compare.rowPrice':'Цена в год',
+    'compare.rowRam':'Потребление ОЗУ',
+    'compare.rowAi':'Встроенный локальный ИИ без платы за токены',
+    'compare.rowCannibal':'Детектор каннибализации',
+    'compare.rowLinks':'Подбор перелинковки (доноры)',
+    'compare.rowEase':'Простота интерфейса',
+    'compare.priceUs':'$29–$59 / год (2 490–4 990 ₽ / год)',
+    'compare.priceSF':'$259 / год',
+    'compare.priceNS':'$312+ / год',
+    'compare.ramUs':'15 МБ (Go)',
+    'compare.ramSF':'4–8 ГБ (Java)',
+    'compare.ramNS':'4–8 ГБ (Java)',
+    'compare.easeUs':'Простой',
+    'compare.easeSF':'Средне',
+    'compare.easeNS':'Средне',
+    'dl.eyebrow':'Бесплатная демо-версия',
+    'dl.title':'Бесплатное скачивание демо-версии (Бесплатная демо-версия)',
+    'dl.subtitle':'Попробуйте полную мощь локально. Демо-версия — до 25 страниц.',
+    'dl.win':'Windows 10/11 • 64-bit',
+    'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
+    'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
+    'dl.macIntelLabel':'macOS Intel',
+    'dl.macIntel':'macOS 11+ • Intel x86_64',
+    'dl.linux':'AppImage • x86_64',
+    'dl.btn':'Скачать',
+    'dl.note':'Не требует регистрации и карты — работает сразу после скачивания',
+    'pricing.eyebrow':'Тарифы',
+    'pricing.note':'Лицензия на 1 год (365 дней обновлений и поддержки)',
+    'pricing.title':'Простые тарифы — годовая лицензия',
+    'pricing.subtitle':'В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Цена в 5–8 раз ниже, чем у Screaming Frog ($259/год) или облачных сервисов с помесячной оплатой.',
+    'p0.name':'Бесплатный старт',
+    'p0.per':'бесплатно',
+    'p0.tag':'Попробуйте без риска',
+    'p0.f1':'Аудит 1 страницы без лимита',
+    'p0.f2':'Краулер и проверка списка до 25 страниц',
+    'p0.f3':'Базовый аудит',
+    'p0.cta':'Скачать бесплатно',
+    'p1.badge':'Популярный',
+    'p1.name':'Freelancer',
+    'p1.tag':'Для фрилансеров и владельцев сайтов',
+    'p1.f1':'До 15 страниц',
+    'p1.f2':'Полная SEO-аналитика: каннибализация, перелинковка, hreflang',
+    'p1.f3':'История проверок и «Было → Стало»',
+    'p1.f4':'Чистые отчёты без водяных знаков',
+    'p1.f5':'1 ПК',
+    'p1.price':'$29 / год',
+    'p1.rub':'2 490 ₽ / год',
+    'p1.cta':'Купить за $29 / год',
+    'p2.name':'Agency',
+    'p2.tag':'Для студий и SEO-агентств',
+    'p2.f1':'До 50 000 страниц',
+    'p2.f2':'Брендирование PDF-отчётов вашим логотипом/студией',
+    'p2.f3':'Кастомный парсер по CSS-селектору',
+    'p2.f4':'Копирование ТЗ для программиста в 1 клик',
+    'p2.f5':'До 3 ПК',
+    'p2.price':'$59 / год',
+    'p2.rub':'4 990 ₽ / год',
+    'p2.cta':'Купить за $59 / год',
+    'cross.text':'Нужен также поток видеоконтента для YouTube, Shorts и соцсетей на автомате? Попробуйте наш второй продукт — ',
+    'cross.cta':'Перейти →',
+    'faq.eyebrow':'FAQ',
+    'faq.title':'Частые вопросы',
+    'faq.subtitle':'Коротко о главном. Не нашли ответа — напишите, поможем.',
+    'faq.q1':'Нужна ли видеокарта (GPU)?',
+    'faq.a1':'Нет. Программа работает на любом процессоре. Краулинг и анализ выполняются локально на CPU, без видеокарты. Локальный ИИ (Ollama) может использовать GPU, если он есть, но не требует её.',
+    'faq.q2':'Как работает годовая лицензия?',
+    'faq.a2':'Ключ активируется на 365 дней (годовая лицензия). В течение года все обновления программы бесплатны, включая адаптацию под изменения алгоритмов поисковиков и нейросетей. По истечении года можно продлить ключ в 1 клик или продолжать пользоваться бесплатной базовой версией. Лицензия привязывается к вашему ПК (1 ПК на Freelancer, до 3 ПК на Agency).',
+    'faq.q3':'Нужен ли интернет?',
+    'faq.a3':'Для аудита сайтов в интернете — да, чтобы загрузить страницы сайта. Сама программа работает локально и не отправляет ваши данные в облако. ИИ-функции через Ollama работают полностью офлайн на вашем компьютере — без платных облачных API и оплаты за токены.',
+    'faq.q4':'Чем отличается от Screaming Frog?',
+    'faq.a4':'Годовая подписка по цене в 5–8 раз ниже Screaming Frog ($259/год), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (15 МБ на Go против 4–8 ГБ на Java) и проще интерфейс. В подписку входят все обновления на 12 месяцев.',
+    'faq.q5':'Как получить обновления?',
+    'faq.a5':'Обновления доступны бесплатно для действующих лицензий. Автоматической проверки обновлений пока нет: скачайте новую версию с страницы релизов и замените файл — переустановка не нужна, привязка лицензии сохраняется.',
+    'footer.by':'Продукт студии',
+    'footer.copy':'© 2026 Alderwork • 100% локально',
+    'footer.top':'Наверх ↑'
+  },
+
+  en: {
+    'meta.title':'Alderwork SEO Crawler & AI Auditor — professional SEO crawler & AI site auditor',
+    'meta.description':'Scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs. Annual license with updates.',
+    'nav.skip':'Skip to content',
+    'nav.features':'Features',
+    'nav.comparison':'Comparison',
+    'nav.pricing':'Pricing',
+    'nav.faq':'FAQ',
+    'nav.download':'Download Free',
+    'nav.menu':'Menu',
+    'hero.badge':'100% local • Windows, macOS, Linux • Annual license with updates',
+    'hero.title':'Professional SEO crawler & AI site auditor — without $250/yr cloud subscriptions',
+    'hero.subtitle':'Scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs',
+    'hero.ctaDownload':'⬇️ Download Free (Demo up to 25 pages)',
+    'hero.ctaBuy':'🔑 Buy Annual License (from $29/year)',
+    'hero.shotAlt':'Screenshot of Alderwork SEO Crawler & AI Auditor interface',
+    'hero.shotCaption':'Live interface of Alderwork SEO Crawler & AI Auditor',
+    'hero.reportLink':'View a sample client report',
+    'benefits.eyebrow':'Features',
+    'benefits.title':'6 main benefits for SEO specialists and site owners',
+    'benefits.subtitle':'Everything you need for deep audits and organic growth — local, fast, no subscriptions.',
+    'b1.title':'Multithreaded crawler up to 50,000 pages',
+    'b1.desc':'+ Inlinks and click depth',
+    'b2.title':'Smart search for growth points',
+    'b2.desc':'orphan pages (Orphan), Internal PageRank, and cannibalization detector',
+    'b3.title':'Find donors for internal linking',
+    'b3.desc':'and hreflang validator',
+    'b4.title':'Ready SEO fixes in 1 click via local AI (Ollama)',
+    'b4.desc':'<title>, <meta description>, and Schema.org JSON-LD',
+    'b5.title':'Batch URL list check (List Mode)',
+    'b5.desc':'CSS-selector parser and site structure graph',
+    'b6.title':'Branded HTML/PDF reports for clients',
+    'b6.desc':'Excel (.xlsx), clean sitemap.xml, and Before → After comparison',
+    'compare.eyebrow':'Comparison',
+    'compare.title':'Honest comparison with competitors',
+    'compare.subtitle':'Save $200+ every year compared to Screaming Frog or cloud services with monthly billing, plus local AI and a lightweight Go engine. All updates for 12 months included.',
+    'compare.colFeature':'Parameter',
+    'compare.colUs':'Alderwork SEO Crawler ($29–$59 / year)',
+    'compare.sf':'($259/year)',
+    'compare.ns':'($312+/year)',
+    'compare.rowPrice':'Price per year',
+    'compare.rowRam':'RAM usage',
+    'compare.rowAi':'Built-in local AI without per-token charges',
+    'compare.rowCannibal':'Cannibalization detector',
+    'compare.rowLinks':'Internal linking suggestions (donors)',
+    'compare.rowEase':'Ease of interface',
+    'compare.priceUs':'$29–$59 / year (2 490–4 990 ₽ / year)',
+    'compare.priceSF':'$259 / year',
+    'compare.priceNS':'$312+ / year',
+    'compare.ramUs':'15 MB (Go)',
+    'compare.ramSF':'4–8 GB (Java)',
+    'compare.ramNS':'4–8 GB (Java)',
+    'compare.easeUs':'Simple',
+    'compare.easeSF':'Medium',
+    'compare.easeNS':'Medium',
+    'dl.eyebrow':'Free Trial',
+    'dl.title':'Free demo version download (Free Trial)',
+    'dl.subtitle':'Try full power locally. Demo — up to 25 pages.',
+    'dl.win':'Windows 10/11 • 64-bit',
+    'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
+    'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
+    'dl.macIntelLabel':'macOS Intel',
+    'dl.macIntel':'macOS 11+ • Intel x86_64',
+    'dl.linux':'AppImage • x86_64',
+    'dl.btn':'Download',
+    'dl.note':'No registration or card required — works immediately after download',
+    'pricing.eyebrow':'Pricing',
+    'pricing.note':'License for 1 year (365 days of updates and support)',
+    'pricing.title':'Simple pricing — annual license',
+    'pricing.subtitle':'All updates for search engine and AI algorithm changes are included for 12 months. 5–8x cheaper than Screaming Frog ($259/year) or cloud services with monthly billing.',
+    'p0.name':'Free Trial',
+    'p0.per':'free',
+    'p0.tag':'Try with no risk',
+    'p0.f1':'Audit of 1 page without limit',
+    'p0.f2':'Crawler and list check up to 25 pages',
+    'p0.f3':'Basic audit',
+    'p0.cta':'Download Free',
+    'p1.badge':'Popular',
+    'p1.name':'Freelancer',
+    'p1.tag':'For freelancers and site owners',
+    'p1.f1':'Up to 15 pages',
+    'p1.f2':'Full SEO analytics: cannibalization, linking, hreflang',
+    'p1.f3':'Check history and Before → After',
+    'p1.f4':'Clean reports without watermarks',
+    'p1.f5':'1 PC',
+    'p1.price':'$29 / year',
+    'p1.rub':'2 490 ₽ / year',
+    'p1.cta':'Buy for $29 / year',
+    'p2.name':'Agency',
+    'p2.tag':'For studios and SEO agencies',
+    'p2.f1':'Up to 50,000 pages',
+    'p2.f2':'Brand PDF reports with your logo/studio',
+    'p2.f3':'Custom CSS-selector parser',
+    'p2.f4':'Copy TZ for developer in 1 click',
+    'p2.f5':'Up to 3 PCs',
+    'p2.price':'$59 / year',
+    'p2.rub':'4 990 ₽ / year',
+    'p2.cta':'Buy for $59 / year',
+    'cross.text':'Need an automatic flow of video content for YouTube, Shorts and social networks? Try our second product — ',
+    'cross.cta':'Go →',
+    'faq.eyebrow':'FAQ',
+    'faq.title':'Frequently asked questions',
+    'faq.subtitle':'Short answers. Can\'t find yours? Write to us and we\'ll help.',
+    'faq.q1':'Is a graphics card (GPU) needed?',
+    'faq.a1':'No. The app runs on any CPU. Crawling and analysis happen locally on your processor, no graphics card required. Local AI (Ollama) can use a GPU if you have one, but it isn\'t required.',
+    'faq.q2':'How does the annual license work?',
+    'faq.a2':'The key is activated for 365 days (annual license). During the year all program updates are free, including adaptations to search engine and AI algorithm changes. After the year ends, you can renew the key in 1 click or continue using the free basic version. The license is tied to your PC (1 PC on Freelancer, up to 3 PCs on Agency).',
+    'faq.q3':'Is internet access needed?',
+    'faq.a3':'To audit websites online, yes — to load pages of a site. The app itself runs locally and sends no data to the cloud. AI features via Ollama work fully offline on your computer — no paid cloud APIs and no per-token charges.',
+    'faq.q4':'How is it different from Screaming Frog?',
+    'faq.a4':'An annual subscription 5–8x cheaper than Screaming Frog ($259/year), built-in local AI with no per-token charges, cannibalization detector, internal linking and donor suggestions, ready meta tags and Schema.org JSON-LD in 1 click, much lower memory usage (15 MB on Go vs 4–8 GB on Java), and a simpler interface. All updates for 12 months are included.',
+    'faq.q5':'How to get updates?',
+    'faq.a5':'Updates are free for active licenses. Automatic update checks are not available yet: download the latest version from the releases page and replace the file — no reinstall needed, and license binding is preserved.',
+    'footer.by':'A product by',
+    'footer.copy':'© 2026 Alderwork • 100% local',
+    'footer.top':'Top ↑'
+  },
+
+  es: {
+    'meta.title':'Alderwork SEO Crawler & AI Auditor — rastreador SEO profesional y auditor web con IA',
+    'meta.description':'Escanea hasta 50.000 páginas, detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago. Licencia anual con actualizaciones.',
+    'nav.skip':'Saltar al contenido',
+    'nav.features':'Funciones',
+    'nav.comparison':'Comparación',
+    'nav.pricing':'Precios',
+    'nav.faq':'FAQ',
+    'nav.download':'Descargar gratis',
+    'nav.menu':'Menú',
+    'hero.badge':'100% local • Windows, macOS, Linux • Licencia anual con actualizaciones',
+    'hero.title':'Rastreador SEO profesional y auditor web con IA — sin suscripciones en la nube de $250/año',
+    'hero.subtitle':'Escanea hasta 50.000 páginas, detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago',
+    'hero.ctaDownload':'⬇️ Descargar gratis (Demo hasta 25 págs.)',
+    'hero.ctaBuy':'🔑 Comprar licencia anual (desde $29/año)',
+    'hero.shotAlt':'Captura de pantalla de Alderwork SEO Crawler & AI Auditor',
+    'hero.shotCaption':'Interfaz real de Alderwork SEO Crawler & AI Auditor',
+    'hero.reportLink':'Ver un informe de cliente de ejemplo',
+    'benefits.eyebrow':'Funciones',
+    'benefits.title':'6 beneficios principales para especialistas SEO y dueños de sitios',
+    'benefits.subtitle':'Todo lo que necesitas para auditorías profundas y crecimiento orgánico — local, rápido, sin suscripciones.',
+    'b1.title':'Rastreador multihilo hasta 50.000 páginas',
+    'b1.desc':'+ Inlinks y profundidad de clics',
+    'b2.title':'Búsqueda inteligente de puntos de crecimiento',
+    'b2.desc':'páginas huérfanas (Orphan), Internal PageRank y detector de canibalización',
+    'b3.title':'Búsqueda de donantes para enlazado interno',
+    'b3.desc':'y validador hreflang',
+    'b4.title':'Correcciones SEO listas en 1 clic con IA local (Ollama)',
+    'b4.desc':'<title>, <meta description> y Schema.org JSON-LD',
+    'b5.title':'Comprobación por lotes de lista de URL (List Mode)',
+    'b5.desc':'parser por selectores CSS y grafo de estructura del sitio',
+    'b6.title':'Informes HTML/PDF con marca para clientes',
+    'b6.desc':'Excel (.xlsx), sitemap.xml limpio y comparación Antes → Después',
+    'compare.eyebrow':'Comparación',
+    'compare.title':'Comparación honesta con la competencia',
+    'compare.subtitle':'Ahorra más de $200 cada año frente a Screaming Frog o servicios en la nube con pago mensual, además de IA local y un motor Go ligero. Todas las actualizaciones durante 12 meses incluidas.',
+    'compare.colFeature':'Parámetro',
+    'compare.colUs':'Alderwork SEO Crawler ($29–$59 / año)',
+    'compare.sf':'($259/año)',
+    'compare.ns':'($312+/año)',
+    'compare.rowPrice':'Precio al año',
+    'compare.rowRam':'Consumo de RAM',
+    'compare.rowAi':'IA local integrada sin pago por tokens',
+    'compare.rowCannibal':'Detector de canibalización',
+    'compare.rowLinks':'Sugerencias de enlazado interno (donantes)',
+    'compare.rowEase':'Simplicidad de la interfaz',
+    'compare.priceUs':'$29–$59 / año (2 490–4 990 ₽ / año)',
+    'compare.priceSF':'$259 / año',
+    'compare.priceNS':'$312+ / año',
+    'compare.ramUs':'15 MB (Go)',
+    'compare.ramSF':'4–8 GB (Java)',
+    'compare.ramNS':'4–8 GB (Java)',
+    'compare.easeUs':'Simple',
+    'compare.easeSF':'Media',
+    'compare.easeNS':'Media',
+    'dl.eyebrow':'Versión gratuita',
+    'dl.title':'Descarga gratis de la versión demo (Versión gratuita)',
+    'dl.subtitle':'Prueba toda la potencia en local. Demo — hasta 25 páginas.',
+    'dl.win':'Windows 10/11 • 64-bit',
+    'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
+    'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
+    'dl.macIntelLabel':'macOS Intel',
+    'dl.macIntel':'macOS 11+ • Intel x86_64',
+    'dl.linux':'AppImage • x86_64',
+    'dl.btn':'Descargar',
+    'dl.note':'No requiere registro ni tarjeta — funciona inmediatamente tras descargar',
+    'pricing.eyebrow':'Precios',
+    'pricing.note':'Licencia por 1 año (365 días de actualizaciones y soporte)',
+    'pricing.title':'Precios simples — licencia anual',
+    'pricing.subtitle':'La suscripción anual incluye todas las actualizaciones por cambios en algoritmos de buscadores e IA durante 12 meses. 5–8 veces más barato que Screaming Frog ($259/año) o servicios en la nube con pago mensual.',
+    'p0.name':'Versión gratuita',
+    'p0.per':'gratis',
+    'p0.tag':'Prueba sin riesgo',
+    'p0.f1':'Auditoría de 1 página sin límite',
+    'p0.f2':'Rastreador y lista hasta 25 páginas',
+    'p0.f3':'Auditoría básica',
+    'p0.cta':'Descargar gratis',
+    'p1.badge':'Popular',
+    'p1.name':'Freelancer',
+    'p1.tag':'Para freelancers y dueños de sitios',
+    'p1.f1':'Hasta 15 páginas',
+    'p1.f2':'Analítica SEO completa: canibalización, enlazado, hreflang',
+    'p1.f3':'Historial de comprobaciones y Antes → Después',
+    'p1.f4':'Informes limpios sin marcas de agua',
+    'p1.f5':'1 PC',
+    'p1.price':'$29 / año',
+    'p1.rub':'2 490 ₽ / año',
+    'p1.cta':'Comprar por $29 / año',
+    'p2.name':'Agency',
+    'p2.tag':'Para estudios y agencias SEO',
+    'p2.f1':'Hasta 50.000 páginas',
+    'p2.f2':'Marca en informes PDF con tu logo/estudio',
+    'p2.f3':'Parser personalizado por selector CSS',
+    'p2.f4':'Copiar TZ para el programador en 1 clic',
+    'p2.f5':'Hasta 3 PC',
+    'p2.price':'$59 / año',
+    'p2.rub':'4 990 ₽ / año',
+    'p2.cta':'Comprar por $59 / año',
+    'cross.text':'¿Necesitas también un flujo automático de contenido de vídeo para YouTube, Shorts y redes sociales? Prueba nuestro segundo producto — ',
+    'cross.cta':'Ir →',
+    'faq.eyebrow':'FAQ',
+    'faq.title':'Preguntas frecuentes',
+    'faq.subtitle':'Respuestas breves. ¿No encuentras la tuya? Escríbenos y te ayudaremos.',
+    'faq.q1':'¿Se necesita tarjeta gráfica (GPU)?',
+    'faq.a1':'No. La app funciona en cualquier CPU. El rastreo y el análisis se hacen localmente en tu procesador, sin tarjeta gráfica. La IA local (Ollama) puede usar GPU si la tienes, pero no es obligatorio.',
+    'faq.q2':'¿Cómo funciona la licencia anual?',
+    'faq.a2':'La clave se activa por 365 días (licencia anual). Durante el año todas las actualizaciones del programa son gratuitas, incluidas las adaptaciones a cambios en algoritmos de buscadores e IA. Al finalizar el año, puedes renovar la clave en 1 clic o seguir usando la versión básica gratuita. La licencia se vincula a tu PC (1 PC en Freelancer, hasta 3 PC en Agency).',
+    'faq.q3':'¿Se necesita internet?',
+    'faq.a3':'Para auditar sitios en línea, sí — para cargar las páginas del sitio. La app funciona en local y no envía tus datos a la nube. Las funciones de IA con Ollama funcionan totalmente sin conexión en tu ordenador — sin APIs en la nube de pago ni cobro por tokens.',
+    'faq.q4':'¿En qué se diferencia de Screaming Frog?',
+    'faq.a4':'Suscripción anual 5–8 veces más barata que Screaming Frog ($259/año), IA local integrada sin pago por tokens, detector de canibalización, sugerencias de enlazado y donantes, metaetiquetas listas y Schema.org JSON-LD en 1 clic, mucho menor consumo de memoria (15 MB en Go frente a 4–8 GB en Java) e interfaz más simple. Todas las actualizaciones durante 12 meses incluidas.',
+    'faq.q5':'¿Cómo obtener actualizaciones?',
+    'faq.a5':'Las actualizaciones son gratis para licencias activas. Aún no hay comprobación automática de actualizaciones: descarga la versión más reciente desde la página de lanzamientos y reemplaza el archivo; no hace falta reinstalar y la vinculación de licencia se conserva.',
+    'footer.by':'Un producto de',
+    'footer.copy':'© 2026 Alderwork • 100% local',
+    'footer.top':'Arriba ↑'
+  },
+
+  de: {
+    'meta.title':'Alderwork SEO Crawler & AI Auditor — professioneller SEO-Crawler & KI-Website-Audit',
+    'meta.description':'Scannen Sie bis zu 50.000 Seiten, finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs. Jahreslizenz mit Updates.',
+    'nav.skip':'Zum Inhalt springen',
+    'nav.features':'Funktionen',
+    'nav.comparison':'Vergleich',
+    'nav.pricing':'Preise',
+    'nav.faq':'FAQ',
+    'nav.download':'Kostenlos herunterladen',
+    'nav.menu':'Menü',
+    'hero.badge':'100% lokal • Windows, macOS, Linux • Jahreslizenz mit Updates',
+    'hero.title':'Professioneller SEO-Crawler & KI-Website-Audit — ohne Cloud-Abos für $250/Jahr',
+    'hero.subtitle':'Scannen Sie bis zu 50.000 Seiten, finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs',
+    'hero.ctaDownload':'⬇️ Kostenlos herunterladen (Demo bis 25 Seiten)',
+    'hero.ctaBuy':'🔑 Jahreslizenz kaufen (ab $29/Jahr)',
+    'hero.shotAlt':'Screenshot der Oberfläche von Alderwork SEO Crawler & AI Auditor',
+    'hero.shotCaption':'Live-Oberfläche von Alderwork SEO Crawler & AI Auditor',
+    'hero.reportLink':'Beispiel-Kundenbericht ansehen',
+    'benefits.eyebrow':'Funktionen',
+    'benefits.title':'6 wichtigste Vorteile für SEO-Spezialisten und Website-Betreiber',
+    'benefits.subtitle':'Alles für tiefgehende Audits und organisches Wachstum — lokal, schnell, ohne Cloud-Abos.',
+    'b1.title':'Multithread-Crawler für bis zu 50.000 Seiten',
+    'b1.desc':'+ Inlinks und Klicktiefe',
+    'b2.title':'Intelligente Suche nach Wachstumspunkten',
+    'b2.desc':'Verwaiste Seiten (Orphan), Internal PageRank und Kannibalisierungs-Detektor',
+    'b3.title':'Donor-Seiten für interne Verlinkung finden',
+    'b3.desc':'und hreflang-Validator',
+    'b4.title':'Fertige SEO-Fixes mit 1 Klick via lokaler KI (Ollama)',
+    'b4.desc':'<title>, <meta description> und Schema.org JSON-LD',
+    'b5.title':'Massenprüfung von URL-Listen (List Mode)',
+    'b5.desc':'CSS-Selektor-Parser und Website-Strukturgraph',
+    'b6.title':'Gebrandete HTML/PDF-Berichte für Kunden',
+    'b6.desc':'Excel (.xlsx), saubere sitemap.xml und Vergleich „Vorher → Nachher“',
+    'compare.eyebrow':'Vergleich',
+    'compare.title':'Ehrlicher Vergleich mit Wettbewerbern',
+    'compare.subtitle':'Sparen Sie über $200 jedes Jahr im Vergleich zu Screaming Frog oder Cloud-Diensten mit monatlicher Abrechnung, plus lokale KI und leichtgewichtige Go-Engine. Alle Updates für 12 Monate inklusive.',
+    'compare.colFeature':'Parameter',
+    'compare.colUs':'Alderwork SEO Crawler ($29–$59 / Jahr)',
+    'compare.sf':'($259/Jahr)',
+    'compare.ns':'($312+/Jahr)',
+    'compare.rowPrice':'Preis pro Jahr',
+    'compare.rowRam':'RAM-Verbrauch',
+    'compare.rowAi':'Integrierte lokale KI ohne Token-Gebühren',
+    'compare.rowCannibal':'Kannibalisierungs-Detektor',
+    'compare.rowLinks':'Interne Verlinkungsvorschläge (Donoren)',
+    'compare.rowEase':'Einfachheit der Oberfläche',
+    'compare.priceUs':'$29–$59 / Jahr (2 490–4 990 ₽ / Jahr)',
+    'compare.priceSF':'$259 / Jahr',
+    'compare.priceNS':'$312+ / Jahr',
+    'compare.ramUs':'15 MB (Go)',
+    'compare.ramSF':'4–8 GB (Java)',
+    'compare.ramNS':'4–8 GB (Java)',
+    'compare.easeUs':'Einfach',
+    'compare.easeSF':'Mittel',
+    'compare.easeNS':'Mittel',
+    'dl.eyebrow':'Kostenlose Demo',
+    'dl.title':'Kostenlose Demo-Version herunterladen',
+    'dl.subtitle':'Testen Sie die volle Leistung lokal. Demo — bis zu 25 Seiten.',
+    'dl.win':'Windows 10/11 • 64-bit',
+    'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
+    'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
+    'dl.macIntelLabel':'macOS Intel',
+    'dl.macIntel':'macOS 11+ • Intel x86_64',
+    'dl.linux':'AppImage • x86_64',
+    'dl.btn':'Herunterladen',
+    'dl.note':'Keine Registrierung, keine Karte — sofort nach dem Download einsatzbereit',
+    'pricing.eyebrow':'Preise',
+    'pricing.note':'Lizenz für 1 Jahr (365 Tage Updates und Support)',
+    'pricing.title':'Einfache Preise — Jahreslizenz',
+    'pricing.subtitle':'Im Jahresabo sind alle Updates für Änderungen von Suchmaschinen- und KI-Algorithmen enthalten. 5–8x günstiger als Screaming Frog ($259/Jahr) oder Cloud-Dienste mit monatlicher Abrechnung.',
+    'p0.name':'Kostenloser Start',
+    'p0.per':'kostenlos',
+    'p0.tag':'Risikofrei testen',
+    'p0.f1':'Audit von 1 Seite ohne Limit',
+    'p0.f2':'Crawler und Listenprüfung bis 25 Seiten',
+    'p0.f3':'Basis-Audit',
+    'p0.cta':'Kostenlos herunterladen',
+    'p1.badge':'Beliebt',
+    'p1.name':'Freelancer',
+    'p1.price':'$29 / Jahr',
+    'p1.rub':'2 490 ₽ / Jahr',
+    'p1.tag':'Für Freelancer und Website-Betreiber',
+    'p1.f1':'Bis zu 15 Seiten',
+    'p1.f2':'Volle SEO-Analytik: Kannibalisierung, Verlinkung, hreflang',
+    'p1.f3':'Prüfhistorie und „Vorher → Nachher“',
+    'p1.f4':'Saubere Berichte ohne Wasserzeichen',
+    'p1.f5':'1 PC',
+    'p1.cta':'Für $29 / Jahr kaufen',
+    'p2.name':'Agency',
+    'p2.price':'$59 / Jahr',
+    'p2.rub':'4 990 ₽ / Jahr',
+    'p2.tag':'Für Studios und SEO-Agenturen',
+    'p2.f1':'Bis zu 50.000 Seiten',
+    'p2.f2':'Branding von PDF-Berichten mit Ihrem Logo/Studio',
+    'p2.f3':'Benutzerdefinierter CSS-Selektor-Parser',
+    'p2.f4':'TZ für Entwickler mit 1 Klick kopieren',
+    'p2.f5':'Bis zu 3 PCs',
+    'p2.cta':'Für $59 / Jahr kaufen',
+    'cross.text':'Brauchen Sie auch einen automatischen Video-Content-Flow für YouTube, Shorts und Social Media? Probieren Sie unser zweites Produkt — ',
+    'cross.cta':'Öffnen →',
+    'faq.eyebrow':'FAQ',
+    'faq.title':'Häufige Fragen',
+    'faq.subtitle':'Kurz und klar. Keine Antwort gefunden? Schreiben Sie uns.',
+    'faq.q1':'Brauche ich eine Grafikkarte (GPU)?',
+    'faq.a1':'Nein. Die App läuft auf jeder CPU. Crawling und Analyse erfolgen lokal auf Ihrem Prozessor, ohne Grafikkarte. Lokale KI (Ollama) kann eine GPU nutzen, wenn vorhanden, benötigt sie aber nicht.',
+    'faq.q2':'Wie funktioniert die Jahreslizenz?',
+    'faq.a2':'Der Schlüssel wird für 365 Tage aktiviert (Jahreslizenz). Während des Jahres sind alle Programm-Updates kostenlos, einschließlich Anpassungen an Änderungen von Suchmaschinen- und KI-Algorithmen. Nach Ablauf des Jahres können Sie den Schlüssel mit 1 Klick verlängern oder die kostenlose Basisversion weiter nutzen. Die Lizenz ist an Ihren PC gebunden (1 PC bei Freelancer, bis zu 3 PCs bei Agency).',
+    'faq.q3':'Benötige ich Internet?',
+    'faq.a3':'Für das Audit von Websites im Internet — ja, um Seiten zu laden. Die App selbst läuft lokal und sendet keine Daten in die Cloud. KI-Funktionen über Ollama arbeiten vollständig offline auf Ihrem Computer — ohne kostenpflichtige Cloud-APIs und ohne Token-Gebühren.',
+    'faq.q4':'Worin unterscheidet es sich von Screaming Frog?',
+    'faq.a4':'Jahresabo 5–8x günstiger als Screaming Frog ($259/Jahr), integrierte lokale KI ohne Token-Gebühren, Kannibalisierungs-Detektor, Verlinkungs- und Donor-Vorschläge, fertige Meta-Tags und Schema.org JSON-LD mit 1 Klick, deutlich weniger RAM (15 MB in Go vs. 4–8 GB in Java) und eine einfachere Oberfläche. Alle Updates für 12 Monate sind inklusive.',
+    'faq.q5':'Wie erhalte ich Updates?',
+    'faq.a5':'Das Jahresabo enthält alle Updates für 12 Monate: Verbesserungen, neue Funktionen und Anpassungen an Änderungen von Suchmaschinen- und KI-Algorithmen. Die App prüft auf neue Versionen und bietet den Download an; keine Neuinstallation nötig — einfach die Datei ersetzen. Verlängerung mit 1 Klick.',
+    'footer.by':'Ein Produkt von',
+    'footer.by':'Ein Produkt von',
+    'footer.copy':'© 2026 Alderwork • 100% lokal',
+    'footer.top':'Nach oben ↑'
+  },
+
+  pt: {
+    'meta.title':'Alderwork SEO Crawler & AI Auditor — rastreador SEO profissional e auditor de site com IA',
+    'meta.description':'Escaneie até 50.000 páginas, encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem. Licença anual com atualizações.',
+    'nav.skip':'Pular para o conteúdo',
+    'nav.features':'Recursos',
+    'nav.comparison':'Comparação',
+    'nav.pricing':'Preços',
+    'nav.faq':'FAQ',
+    'nav.download':'Baixar grátis',
+    'nav.menu':'Menu',
+    'hero.badge':'100% local • Windows, macOS, Linux • Licença anual com atualizações',
+    'hero.title':'Rastreador SEO profissional e auditor de site com IA — sem assinaturas na nuvem de $250/ano',
+    'hero.subtitle':'Escaneie até 50.000 páginas, encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem',
+    'hero.ctaDownload':'⬇️ Baixar grátis (Demo até 25 páginas)',
+    'hero.ctaBuy':'🔑 Comprar licença anual (a partir de $29/ano)',
+    'hero.shotAlt':'Captura de tela do Alderwork SEO Crawler & AI Auditor',
+    'hero.shotCaption':'Interface real do Alderwork SEO Crawler & AI Auditor',
+    'hero.reportLink':'Ver um exemplo de relatório para cliente',
+    'benefits.eyebrow':'Recursos',
+    'benefits.title':'6 principais benefícios para especialistas em SEO e donos de sites',
+    'benefits.subtitle':'Tudo para auditorias profundas e crescimento orgânico — local, rápido, sem assinaturas mensais na nuvem.',
+    'b1.title':'Rastreador multithread até 50.000 páginas',
+    'b1.desc':'+ Inlinks e profundidade de cliques',
+    'b2.title':'Busca inteligente por pontos de crescimento',
+    'b2.desc':'páginas órfãs (Orphan), Internal PageRank e detector de canibalização',
+    'b3.title':'Encontrar doadores para linkagem interna',
+    'b3.desc':'e validador hreflang',
+    'b4.title':'Correções SEO prontas em 1 clique com IA local (Ollama)',
+    'b4.desc':'<title>, <meta description> e Schema.org JSON-LD',
+    'b5.title':'Verificação em lote de lista de URLs (List Mode)',
+    'b5.desc':'parser por seletor CSS e grafo da estrutura do site',
+    'b6.title':'Relatórios HTML/PDF com sua marca para clientes',
+    'b6.desc':'Excel (.xlsx), sitemap.xml limpo e comparação Antes → Depois',
+    'compare.eyebrow':'Comparação',
+    'compare.title':'Comparação honesta com concorrentes',
+    'compare.subtitle':'Economize mais de $200 todo ano em comparação com Screaming Frog ou serviços em nuvem com cobrança mensal, além de IA local e motor Go leve. Todas as atualizações por 12 meses incluídas.',
+    'compare.colFeature':'Parâmetro',
+    'compare.colUs':'Alderwork SEO Crawler ($29–$59 / ano)',
+    'compare.sf':'($259/ano)',
+    'compare.ns':'($312+/ano)',
+    'compare.rowPrice':'Preço por ano',
+    'compare.rowRam':'Uso de RAM',
+    'compare.rowAi':'IA local integrada sem cobrança por tokens',
+    'compare.rowCannibal':'Detector de canibalização',
+    'compare.rowLinks':'Sugestões de linkagem interna (doadores)',
+    'compare.rowEase':'Simplicidade da interface',
+    'compare.priceUs':'$29–$59 / ano (2 490–4 990 ₽ / ano)',
+    'compare.priceSF':'$259 / ano',
+    'compare.priceNS':'$312+ / ano',
+    'compare.ramUs':'15 MB (Go)',
+    'compare.ramSF':'4–8 GB (Java)',
+    'compare.ramNS':'4–8 GB (Java)',
+    'compare.easeUs':'Simples',
+    'compare.easeSF':'Média',
+    'compare.easeNS':'Média',
+    'dl.eyebrow':'Versão gratuita',
+    'dl.title':'Download grátis da versão demo (Versão gratuita)',
+    'dl.subtitle':'Experimente todo o poder localmente. Demo — até 25 páginas.',
+    'dl.win':'Windows 10/11 • 64-bit',
+    'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
+    'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
+    'dl.macIntelLabel':'macOS Intel',
+    'dl.macIntel':'macOS 11+ • Intel x86_64',
+    'dl.linux':'AppImage • x86_64',
+    'dl.btn':'Baixar',
+    'dl.note':'Sem registro e sem cartão — funciona logo após o download',
+    'pricing.eyebrow':'Preços',
+    'pricing.note':'Licença por 1 ano (365 dias de atualizações e suporte)',
+    'pricing.title':'Preços simples — licença anual',
+    'pricing.subtitle':'A assinatura anual inclui todas as atualizações para mudanças em algoritmos de buscadores e IA por 12 meses. 5–8x mais barato que Screaming Frog ($259/ano) ou serviços em nuvem com cobrança mensal.',
+    'p0.name':'Início grátis',
+    'p0.per':'grátis',
+    'p0.tag':'Teste sem risco',
+    'p0.f1':'Auditoria de 1 página sem limite',
+    'p0.f2':'Rastreador e lista até 25 páginas',
+    'p0.f3':'Auditoria básica',
+    'p0.cta':'Baixar grátis',
+    'p1.badge':'Popular',
+    'p1.name':'Freelancer',
+    'p1.price':'$29 / ano',
+    'p1.rub':'2 490 ₽ / ano',
+    'p1.tag':'Para freelancers e donos de sites',
+    'p1.f1':'Até 15 páginas',
+    'p1.f2':'Análise SEO completa: canibalização, linkagem, hreflang',
+    'p1.f3':'Histórico de verificações e Antes → Depois',
+    'p1.f4':'Relatórios limpos sem marcas d\'água',
+    'p1.f5':'1 PC',
+    'p1.cta':'Comprar por $29 / ano',
+    'p2.name':'Agency',
+    'p2.price':'$59 / ano',
+    'p2.rub':'4 990 ₽ / ano',
+    'p2.tag':'Para estúdios e agências de SEO',
+    'p2.f1':'Até 50.000 páginas',
+    'p2.f2':'Marca nos relatórios PDF com seu logo/estúdio',
+    'p2.f3':'Parser personalizado por seletor CSS',
+    'p2.f4':'Copiar TZ para o desenvolvedor em 1 clique',
+    'p2.f5':'Até 3 PCs',
+    'p2.cta':'Comprar por $59 / ano',
+    'cross.text':'Precisa também de um fluxo automático de conteúdo em vídeo para YouTube, Shorts e redes sociais? Experimente nosso segundo produto — ',
+    'cross.cta':'Ir →',
+    'faq.eyebrow':'FAQ',
+    'faq.title':'Perguntas frequentes',
+    'faq.subtitle':'Respostas curtas. Não achou a sua? Escreva para nós.',
+    'faq.q1':'Preciso de placa de vídeo (GPU)?',
+    'faq.a1':'Não. O app roda em qualquer CPU. O rastreamento e a análise acontecem localmente no seu processador, sem placa de vídeo. A IA local (Ollama) pode usar GPU se você tiver, mas não é obrigatória.',
+    'faq.q2':'Como funciona a licença anual?',
+    'faq.a2':'A chave é ativada por 365 dias (licença anual). Durante o ano, todas as atualizações do programa são gratuitas, incluindo adaptações a mudanças em algoritmos de buscadores e IA. Após o fim do ano, você pode renovar a chave em 1 clique ou continuar usando a versão básica gratuita. A licença é vinculada ao seu PC (1 PC no Freelancer, até 3 PCs no Agency).',
+    'faq.q3':'Preciso de internet?',
+    'faq.a3':'Para auditar sites online, sim — para carregar as páginas. O próprio app roda localmente e não envia seus dados para a nuvem. Os recursos de IA via Ollama funcionam totalmente offline no seu computador — sem APIs pagas na nuvem e sem cobrança por tokens.',
+    'faq.q4':'Qual a diferença para o Screaming Frog?',
+    'faq.a4':'Assinatura anual 5–8x mais barata que o Screaming Frog ($259/ano), IA local integrada sem cobrança por tokens, detector de canibalização, sugestões de linkagem e doadores, meta tags prontas e Schema.org JSON-LD em 1 clique, uso de memória muito menor (15 MB em Go vs 4–8 GB em Java) e interface mais simples. Todas as atualizações por 12 meses incluídas.',
+    'faq.q5':'Como receber atualizações?',
+    'faq.a5':'A assinatura anual inclui todas as atualizações por 12 meses: melhorias, novos recursos e adaptações a mudanças em algoritmos de buscadores e IA. O app verifica novas versões e oferece o download; não é preciso reinstalar — basta substituir o arquivo. Renovação em 1 clique.',
+    'footer.by':'A product by',
+    'footer.by':'Um produto da',
+    'footer.copy':'© 2026 Alderwork • 100% local',
+    'footer.top':'Topo ↑'
+  }
+};
+
+var current = 'ru';
+
+function t(key){ var d=I18N[current]; return Object.prototype.hasOwnProperty.call(d,key) ? d[key] : ''; }
+
+function applyLang(lang){
+  if(!I18N[lang]) lang='en';
+  current=lang;
+  var d=I18N[lang];
+  var html=document.documentElement;
+  html.setAttribute('lang', lang);
+  document.title=d['meta.title']||'Alderwork SEO Crawler & AI Auditor';
+  var md=document.querySelector('meta[name="description"]');
+  if(md && d['meta.description']) md.setAttribute('content', d['meta.description']);
+
+  var nodes=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<nodes.length;i++){
+    var key=nodes[i].getAttribute('data-i18n');
+    if(Object.prototype.hasOwnProperty.call(d,key)){ nodes[i].textContent=d[key]; }
+  }
+
+  /* attribute translations: data-i18n-attr="attr:key,attr:key" */
+  var attrNodes=document.querySelectorAll('[data-i18n-attr]');
+  for(var a=0;a<attrNodes.length;a++){
+    var spec=attrNodes[a].getAttribute('data-i18n-attr').split(',');
+    for(var s=0;s<spec.length;s++){
+      var pair=spec[s].split(':');
+      if(pair.length===2){
+        var attr=pair[0].trim(), k=pair[1].trim();
+        if(Object.prototype.hasOwnProperty.call(d,k)) attrNodes[a].setAttribute(attr,d[k]);
+      }
+    }
+  }
+
+  var shot=document.getElementById('shotImg');
+  if(shot){ shot.setAttribute('alt', d['hero.shotAlt']||''); }
+
+  var btns=document.querySelectorAll('.langs button[data-lang]');
+  for(var b=0;b<btns.length;b++){
+    var on=btns[b].getAttribute('data-lang')===lang;
+    btns[b].classList.toggle('active', on);
+    btns[b].setAttribute('aria-pressed', on?'true':'false');
+  }
+
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+}
+
+function detectLang(){
+  var saved=null;
+  try{ saved=localStorage.getItem('lang'); }catch(e){}
+  if(saved && I18N[saved]) return saved;
+  var nav=(navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  if(nav.indexOf('ru')===0) return 'ru';
+  if(nav.indexOf('es')===0) return 'es';
+  if(nav.indexOf('de')===0) return 'de';
+  if(nav.indexOf('pt')===0) return 'pt';
+  return 'en';
+}
+
+/* Language switcher */
+document.addEventListener('click', function(e){
+  var btn=e.target && e.target.closest ? e.target.closest('.langs button[data-lang]') : null;
+  if(btn){
+    applyLang(btn.getAttribute('data-lang'));
+  }
+});
+
+/* Mobile nav toggle */
+(function(){
+  var toggle=document.getElementById('navToggle');
+  var menu=document.getElementById('navMenu');
+  if(!toggle || !menu) return;
+  toggle.addEventListener('click', function(){
+    var open=menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open?'true':'false');
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target && e.target.tagName==='A'){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+  });
+})();
+
+/* Screenshot with graceful fallback */
+(function(){
+  var img=document.getElementById('shotImg');
+  if(!img) return;
+  var fb=document.getElementById('shotFallback');
+  var src=img.getAttribute('data-src')||'assets/screenshot.png';
+  img.addEventListener('load', function(){
+    /* ignore the inline placeholder; only reveal the real screenshot */
+    if(img.src.indexOf('data:image/svg+xml')!==-1){ return; }
+    img.classList.add('loaded');
+    if(fb) fb.style.display='none';
+  });
+  img.addEventListener('error', function(){
+    img.classList.remove('loaded');
+    if(fb) fb.style.display='';
+  });
+  /* Attach listeners before triggering the real load; no console noise on missing file */
+  try{ img.src=src; }catch(e){}
+})();
+
+/* Init */
+applyLang(detectLang());
+
+})();
+</script>
+</body>
+</html>
