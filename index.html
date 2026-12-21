@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SiteDoctor</title>
-<meta name="description" content="SiteDoctor — scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready meta tags and Schema.org with local AI. Annual license with updates.">
+<meta name="description" content="SiteDoctor — scan up to 50,000 pages (Agency plan), find 404s, orphan pages, cannibalization, and generate ready meta tags and Schema.org with local AI. Annual license with updates.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f8fafc">
 <style>
@@ -184,6 +184,7 @@ td.us{background:var(--accent-soft)}
 .cell-mid{color:#d97706;font-weight:800}
 .col-us{box-shadow:inset 0 0 0 1px rgba(13,148,136,.25)}
 .th-sub{color:var(--muted);font-weight:600;display:block}
+.compare-note{margin-top:14px;color:var(--muted);font-size:.84rem;line-height:1.5}
 
 /* Download */
 .dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -283,6 +284,49 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0}
 .skip:focus{left:0}
+
+/* Checkout / status modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 24px 70px rgba(15,23,42,.22);width:100%;max-width:520px;padding:28px;position:relative}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
+.modal-close:hover{color:var(--heading);border-color:var(--border-strong)}
+.modal h3{font-size:1.45rem;margin-bottom:6px;color:var(--heading)}
+.modal-sub{color:var(--muted);margin-bottom:20px;font-size:.96rem}
+.modal-plan{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-2);border:1px solid rgba(13,148,136,.25);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.86rem;margin-bottom:14px}
+.modal-price{font-size:2rem;font-weight:900;color:var(--heading);margin:4px 0 14px;letter-spacing:-.02em}
+.modal-price small{font-size:1rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.currency-toggle{display:inline-flex;gap:4px;background:#f1f5f9;border:1px solid var(--border);border-radius:10px;padding:3px;margin-bottom:18px}
+.currency-toggle button{font-family:inherit;font-weight:700;font-size:.84rem;color:var(--muted);background:transparent;border:none;padding:7px 12px;border-radius:8px;cursor:pointer}
+.currency-toggle button.active{background:var(--accent);color:#fff}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;color:var(--heading);font-size:.92rem;margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border-strong);font:inherit;font-size:1rem;color:var(--text);background:#fff;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(13,148,136,.10)}
+.field-hint{margin-top:6px;color:var(--muted);font-size:.84rem}
+.modal-error{display:none;margin:10px 0 0;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:.9rem}
+.modal-error.show{display:block}
+.modal-actions{margin-top:18px}
+.modal-actions .btn{width:100%}
+.modal-note{margin-top:14px;color:var(--muted);font-size:.84rem;text-align:center}
+/* Status modal */
+.status-spinner{width:42px;height:42px;border:3px solid #e2e8f0;border-top-color:var(--accent);border-radius:50%;margin:8px auto 16px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:6px auto 14px;font-size:1.5rem;font-weight:900}
+.status-icon.ok{background:rgba(13,148,136,.12);color:var(--accent);border:1px solid rgba(13,148,136,.25)}
+.status-icon.bad{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.license-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:16px;margin:16px 0;text-align:center}
+.license-label{color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.license-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.45rem;font-weight:800;color:var(--heading);letter-spacing:.04em;word-break:break-all;margin-bottom:12px}
+.copy-row{display:flex;justify-content:center}
+.copy-btn{font-family:inherit;font-weight:700;font-size:.92rem;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(13,148,136,.28);padding:10px 16px;border-radius:10px;cursor:pointer}
+.copy-btn:hover{background:rgba(13,148,136,.16)}
+.order-meta{color:var(--muted);font-size:.9rem;margin:10px 0 0;text-align:center}
+.howto{margin-top:16px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.howto-title{font-weight:800;color:var(--heading);font-size:.92rem;margin-bottom:8px}
+.howto ol{margin:0 0 0 18px;color:var(--muted);font-size:.9rem}
+.howto li{margin:6px 0}
+@media (max-width:560px){.modal{padding:22px}.license-key{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -330,9 +374,9 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
   <div class="container">
     <span class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">100% локально • Windows, macOS, Linux • Годовая лицензия с обновлениями</span></span>
     <h1 data-i18n="hero.title">Профессиональный SEO-краулер и AI-аудитор сайта — без облачных подписок за $250/год</h1>
-    <p class="hero-sub" data-i18n="hero.subtitle">Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API</p>
+    <p class="hero-sub" data-i18n="hero.subtitle">Сканируйте до 50 000 страниц (тариф Agency), находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API</p>
     <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">⬇️ Скачать бесплатно (Демо до 25 стр.)</a>
+      <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">⬇️ Скачать бесплатно (Демо до 3 стр.)</a>
       <a class="btn btn-ghost btn-lg" href="#pricing" data-i18n="hero.ctaBuy">🔑 Купить годовую лицензию (от $29/год)</a>
     </div>
 
@@ -397,7 +441,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
         <div class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
         </div>
-        <h3 data-i18n="b1.title">Многопоточный краулер до 50 000 страниц</h3>
+        <h3 data-i18n="b1.title">Многопоточный краулер (до 50 000 страниц в Agency)</h3>
         <p data-i18n="b1.desc">+ Inlinks и глубина кликов</p>
       </article>
 
@@ -450,7 +494,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
   <div class="container">
     <div class="eyebrow" data-i18n="compare.eyebrow">Сравнение</div>
     <h2 data-i18n="compare.title">Честное сравнение с конкурентами</h2>
-    <p class="section-sub" data-i18n="compare.subtitle">Экономия до $200+ каждый год по сравнению со Screaming Frog или облачными сервисами с помесячной оплатой, плюс локальный ИИ и лёгкий Go-движок.</p>
+    <p class="section-sub" data-i18n="compare.subtitle">Дешевле, чем у Screaming Frog ($259/год, публичная цена) и Netpeak Spider (от $312/год, публичная цена), плюс локальный ИИ и лёгкий Go-движок.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -470,9 +514,9 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
           </tr>
           <tr>
             <td class="feat" data-i18n="compare.rowRam">Потребление ОЗУ</td>
-            <td class="us col-us" data-i18n="compare.ramUs">15 МБ (Go)</td>
-            <td data-i18n="compare.ramSF">4–8 ГБ (Java)</td>
-            <td data-i18n="compare.ramNS">4–8 ГБ (Java)</td>
+            <td class="us col-us" data-i18n="compare.ramUs">лёгкий (Go)</td>
+            <td data-i18n="compare.ramSF">тяжёлый (Java)</td>
+            <td data-i18n="compare.ramNS">тяжёлый (Java)</td>
           </tr>
           <tr>
             <td class="feat" data-i18n="compare.rowAi">Встроенный локальный ИИ без платы за токены</td>
@@ -501,6 +545,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
         </tbody>
       </table>
     </div>
+    <p class="compare-note" data-i18n="compare.note">* Цены конкурентов — по публичным данным на момент публикации; уточняйте на сайтах производителей. Сравнение потребления памяти — качественное (Go vs Java), без лабораторного бенчмарка.</p>
   </div>
 </section>
 
@@ -509,7 +554,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
   <div class="container">
     <div class="eyebrow" data-i18n="dl.eyebrow">Бесплатная демо-версия</div>
     <h2 data-i18n="dl.title">Бесплатное скачивание демо-версии (Бесплатная демо-версия)</h2>
-    <p class="section-sub" data-i18n="dl.subtitle">Попробуйте полную мощь локально. Демо-версия — до 25 страниц.</p>
+    <p class="section-sub" data-i18n="dl.subtitle">Попробуйте полную мощь локально. Демо-версия — до 3 страниц.</p>
     <div class="dl-grid">
 
       <a class="card dl-btn" href="https://app.lava.top" id="dl-windows">
@@ -558,7 +603,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
   <div class="container">
     <div class="eyebrow" data-i18n="pricing.eyebrow">Тарифы</div>
     <h2 data-i18n="pricing.title">Простые тарифы — годовая лицензия</h2>
-    <p class="section-sub" data-i18n="pricing.subtitle">В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Цена в 5–8 раз ниже, чем у Screaming Frog или облачных сервисов с помесячной оплатой.</p>
+    <p class="section-sub" data-i18n="pricing.subtitle">В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Дешевле, чем у Screaming Frog ($259/год, публичная цена) или облачных сервисов с помесячной оплатой.</p>
     <div class="price-grid">
 
       <article class="card price">
@@ -567,8 +612,8 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
         <div class="tagline" data-i18n="p0.tag">Попробуйте без риска</div>
         <ul>
           <li data-i18n="p0.f1">Аудит 1 страницы без лимита</li>
-          <li data-i18n="p0.f2">Краулер и проверка списка до 25 страниц</li>
-          <li data-i18n="p0.f3">Базовый аудит</li>
+          <li data-i18n="p0.f2">Краулер и проверка списка до 3 страниц</li>
+          <li data-i18n="p0.f3">Базовый аудит, отчёты с водяным знаком</li>
         </ul>
         <a class="btn btn-ghost btn-block" href="#download" data-i18n="p0.cta">Скачать бесплатно</a>
       </article>
@@ -643,7 +688,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
 
       <details class="faq">
         <summary data-i18n="faq.q4">Чем отличается от Screaming Frog?</summary>
-        <div class="faq-body" data-i18n="faq.a4">Годовая подписка по цене в 5–8 раз ниже Screaming Frog ($259/год), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (15 МБ на Go против 4–8 ГБ на Java) и проще интерфейс. В подписку входят все обновления на 12 месяцев.</div>
+        <div class="faq-body" data-i18n="faq.a4">Годовая подписка дешевле, чем у Screaming Frog ($259/год, публичная цена), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (лёгкий Go-движок против тяжёлых Java-приложений) и проще интерфейс. В подписку входят все обновления на 12 месяцев.</div>
       </details>
 
       <details class="faq">
@@ -670,6 +715,63 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
   </div>
 </footer>
 
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkoutOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button type="button" class="modal-close" id="checkoutClose" aria-label="Close">×</button>
+    <div class="modal-plan" id="checkoutPlanBadge">Freelancer</div>
+    <h3 id="checkoutTitle" data-i18n="checkout.title">Оформление годовой лицензии</h3>
+    <p class="modal-sub" data-i18n="checkout.sub">Введите email для привязки лицензии и перейдите к оплате.</p>
+    <div class="modal-price" id="checkoutPrice">2 990 ₽ <small>/ год</small></div>
+    <div class="currency-toggle" role="group" aria-label="Currency">
+      <button type="button" class="active" data-currency="RUB">RUB ₽</button>
+      <button type="button" data-currency="USD">USD $</button>
+    </div>
+    <form id="checkoutForm" novalidate>
+      <div class="field">
+        <label for="checkoutEmail" data-i18n="checkout.emailLabel">Email покупателя</label>
+        <input id="checkoutEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <div class="field-hint" data-i18n="checkout.emailHint">На этот email будет привязана лицензия.</div>
+      </div>
+      <div class="modal-error" id="checkoutError" role="alert"></div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary" id="checkoutSubmit" data-i18n="checkout.submit">Перейти к оплате</button>
+      </div>
+      <p class="modal-note" data-i18n="checkout.note">Безопасная оплата через Lava.top. После оплаты ключ появится на этой странице.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Order status modal -->
+<div class="modal-overlay" id="statusOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="statusTitle">
+    <button type="button" class="modal-close" id="statusClose" aria-label="Close">×</button>
+    <h3 id="statusTitle" data-i18n="status.title">Статус заказа</h3>
+    <p class="modal-sub" id="statusText" data-i18n="status.pending">Проверяем оплату...</p>
+    <div id="statusSpinner" class="status-spinner" aria-hidden="true"></div>
+    <div id="statusIcon" class="status-icon ok" style="display:none">✓</div>
+    <div id="statusError" class="modal-error" role="alert"></div>
+
+    <div id="licenseBlock" style="display:none">
+      <div class="license-box">
+        <div class="license-label" data-i18n="status.keyLabel">Ваш лицензионный ключ</div>
+        <div class="license-key" id="licenseKeyValue">SEO-XXXX-XXXX-XXXX</div>
+        <div class="copy-row"><button type="button" class="copy-btn" id="copyKeyBtn" data-i18n="status.copy">📋 Скопировать ключ</button></div>
+      </div>
+      <p class="order-meta"><span data-i18n="status.planLabel">Тариф:</span> <strong id="statusPlan">—</strong></p>
+      <p class="order-meta"><span data-i18n="status.expiresLabel">Действует до:</span> <strong id="statusExpires">—</strong> <span class="muted" data-i18n="status.days">(365 дней)</span></p>
+      <div class="howto">
+        <div class="howto-title" data-i18n="status.howtoTitle">Как активировать ключ в программе</div>
+        <ol>
+          <li data-i18n="status.howto1">Откройте SiteDoctor на компьютере.</li>
+          <li data-i18n="status.howto2">Нажмите «Ввести ключ» / «License» в программе.</li>
+          <li data-i18n="status.howto3">Вставьте ключ и нажмите «Активировать».</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -677,7 +779,7 @@ footer.site{border-top:1px solid var(--border);padding:34px 0;color:var(--muted)
 var I18N = {
   ru: {
     'meta.title':'SiteDoctor — профессиональный SEO-краулер и AI-аудитор сайта',
-    'meta.description':'Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API. Годовая лицензия с обновлениями.',
+    'meta.description':'Сканируйте до 50 000 страниц (тариф Agency), находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API. Годовая лицензия с обновлениями.',
     'nav.skip':'К содержимому',
     'nav.features':'Возможности',
     'nav.comparison':'Сравнение',
@@ -687,8 +789,8 @@ var I18N = {
     'nav.menu':'Меню',
     'hero.badge':'100% локально • Windows, macOS, Linux • Годовая лицензия с обновлениями',
     'hero.title':'Профессиональный SEO-краулер и AI-аудитор сайта — без облачных подписок за $250/год',
-    'hero.subtitle':'Сканируйте до 50 000 страниц, находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API',
-    'hero.ctaDownload':'⬇️ Скачать бесплатно (Демо до 25 стр.)',
+    'hero.subtitle':'Сканируйте до 50 000 страниц (тариф Agency), находите 404, страницы-сироты, каннибализацию и генерируйте готовые метатеги и Schema.org через локальный ИИ без платных облачных API',
+    'hero.ctaDownload':'⬇️ Скачать бесплатно (Демо до 3 стр.)',
     'hero.ctaBuy':'🔑 Купить годовую лицензию (от $29/год)',
     'hero.shotAlt':'Скриншот интерфейса SiteDoctor',
     'hero.shotCaption':'Живой интерфейс SiteDoctor',
@@ -696,7 +798,7 @@ var I18N = {
     'benefits.eyebrow':'Возможности',
     'benefits.title':'6 главных выгод для сеошника и владельца сайта',
     'benefits.subtitle':'Всё, что нужно для глубокого аудита и роста органики — локально, быстро и без подписок.',
-    'b1.title':'Многопоточный краулер до 50 000 страниц',
+    'b1.title':'Многопоточный краулер (до 50 000 страниц в Agency)',
     'b1.desc':'+ Inlinks и глубина кликов',
     'b2.title':'Умный поиск точек роста',
     'b2.desc':'страницы-сироты (Orphan), Internal PageRank и детектор каннибализации',
@@ -710,7 +812,7 @@ var I18N = {
     'b6.desc':'Excel (.xlsx), чистый sitemap.xml и сравнение «Было → Стало»',
     'compare.eyebrow':'Сравнение',
     'compare.title':'Честное сравнение с конкурентами',
-    'compare.subtitle':'Экономия до $200+ каждый год по сравнению со Screaming Frog или облачными сервисами с помесячной оплатой, плюс локальный ИИ и лёгкий Go-движок. В годовую подписку входят все обновления на 12 месяцев.',
+    'compare.subtitle':'Дешевле, чем у Screaming Frog ($259/год, публичная цена) и Netpeak Spider (от $312/год, публичная цена), плюс локальный ИИ и лёгкий Go-движок. В годовую подписку входят все обновления на 12 месяцев.',
     'compare.colFeature':'Параметр',
     'compare.colUs':'SiteDoctor ($29–$59 / год)',
     'compare.sf':'($259/год)',
@@ -724,15 +826,16 @@ var I18N = {
     'compare.priceUs':'$29–$59 / год (2 490–4 990 ₽ / год)',
     'compare.priceSF':'$259 / год',
     'compare.priceNS':'$312+ / год',
-    'compare.ramUs':'15 МБ (Go)',
-    'compare.ramSF':'4–8 ГБ (Java)',
-    'compare.ramNS':'4–8 ГБ (Java)',
+    'compare.ramUs':'лёгкий (Go)',
+    'compare.ramSF':'тяжёлый (Java)',
+    'compare.ramNS':'тяжёлый (Java)',
     'compare.easeUs':'Простой',
     'compare.easeSF':'Средне',
     'compare.easeNS':'Средне',
+    'compare.note':'* Цены конкурентов — по публичным данным на момент публикации; уточняйте на сайтах производителей. Сравнение потребления памяти — качественное (Go vs Java), без лабораторного бенчмарка.',
     'dl.eyebrow':'Бесплатная демо-версия',
     'dl.title':'Бесплатное скачивание демо-версии (Бесплатная демо-версия)',
-    'dl.subtitle':'Попробуйте полную мощь локально. Демо-версия — до 25 страниц.',
+    'dl.subtitle':'Попробуйте полную мощь локально. Демо-версия — до 3 страниц.',
     'dl.win':'Windows 10/11 • 64-bit',
     'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
     'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
@@ -744,13 +847,13 @@ var I18N = {
     'pricing.eyebrow':'Тарифы',
     'pricing.note':'Лицензия на 1 год (365 дней обновлений и поддержки)',
     'pricing.title':'Простые тарифы — годовая лицензия',
-    'pricing.subtitle':'В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Цена в 5–8 раз ниже, чем у Screaming Frog ($259/год) или облачных сервисов с помесячной оплатой.',
+    'pricing.subtitle':'В годовую подписку входят все обновления под изменения алгоритмов поисковиков и нейросетей. Дешевле, чем у Screaming Frog ($259/год, публичная цена) или облачных сервисов с помесячной оплатой.',
     'p0.name':'Бесплатный старт',
     'p0.per':'бесплатно',
     'p0.tag':'Попробуйте без риска',
     'p0.f1':'Аудит 1 страницы без лимита',
-    'p0.f2':'Краулер и проверка списка до 25 страниц',
-    'p0.f3':'Базовый аудит',
+    'p0.f2':'Краулер и проверка списка до 3 страниц',
+    'p0.f3':'Базовый аудит, отчёты с водяным знаком',
     'p0.cta':'Скачать бесплатно',
     'p1.badge':'Популярный',
     'p1.name':'Freelancer',
@@ -785,9 +888,33 @@ var I18N = {
     'faq.q3':'Нужен ли интернет?',
     'faq.a3':'Для аудита сайтов в интернете — да, чтобы загрузить страницы сайта. Сама программа работает локально и не отправляет ваши данные в облако. ИИ-функции через Ollama работают полностью офлайн на вашем компьютере — без платных облачных API и оплаты за токены.',
     'faq.q4':'Чем отличается от Screaming Frog?',
-    'faq.a4':'Годовая подписка по цене в 5–8 раз ниже Screaming Frog ($259/год), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (15 МБ на Go против 4–8 ГБ на Java) и проще интерфейс. В подписку входят все обновления на 12 месяцев.',
+    'faq.a4':'Годовая подписка дешевле, чем у Screaming Frog ($259/год, публичная цена), встроенный локальный ИИ без оплаты за токены, детектор каннибализации, подбор перелинковки и доноров, готовые метатеги и Schema.org JSON-LD в 1 клик, гораздо меньше потребление памяти (лёгкий Go-движок против тяжёлых Java-приложений) и проще интерфейс. В подписку входят все обновления на 12 месяцев.',
     'faq.q5':'Как получить обновления?',
     'faq.a5':'Обновления доступны бесплатно для действующих лицензий. Автоматической проверки обновлений пока нет: скачайте новую версию с страницы релизов и замените файл — переустановка не нужна, привязка лицензии сохраняется.',
+    'checkout.title':'Оформление годовой лицензии',
+    'checkout.sub':'Введите email для привязки лицензии и перейдите к оплате.',
+    'checkout.emailLabel':'Email покупателя',
+    'checkout.emailHint':'На этот email будет привязана лицензия и отправлен чек.',
+    'checkout.submit':'Перейти к оплате',
+    'checkout.note':'Безопасная оплата через Lava.top. После оплаты ключ появится на этой странице.',
+    'checkout.errEmail':'Введите корректный email.',
+    'checkout.errGeneric':'Не удалось создать оплату. Попробуйте ещё раз.',
+    'checkout.errNetwork':'Ошибка сети. Проверьте подключение и попробуйте ещё раз.',
+    'status.title':'Статус заказа',
+    'status.pending':'Проверяем оплату... Обычно это занимает до минуты.',
+    'status.paid':'Оплата получена! Ваш ключ готов.',
+    'status.timeout':'Оплата ещё не подтверждена. Если вы оплатили, обновите страницу через минуту — ключ появится автоматически.',
+    'status.error':'Не удалось проверить статус заказа.',
+    'status.keyLabel':'Ваш лицензионный ключ',
+    'status.copy':'📋 Скопировать ключ',
+    'status.copied':'Скопировано!',
+    'status.planLabel':'Тариф:',
+    'status.expiresLabel':'Действует до:',
+    'status.days':'(365 дней)',
+    'status.howtoTitle':'Как активировать ключ в программе',
+    'status.howto1':'Откройте SiteDoctor на компьютере.',
+    'status.howto2':'Нажмите «Ввести ключ» / «License» в программе.',
+    'status.howto3':'Вставьте ключ и нажмите «Активировать».',
     'footer.by':'Продукт студии',
     'footer.copy':'© 2026 Alderwork • 100% локально',
     'footer.top':'Наверх ↑'
@@ -795,7 +922,7 @@ var I18N = {
 
   en: {
     'meta.title':'SiteDoctor — professional SEO crawler & AI site auditor',
-    'meta.description':'Scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs. Annual license with updates.',
+    'meta.description':'Scan up to 50,000 pages (Agency plan), find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs. Annual license with updates.',
     'nav.skip':'Skip to content',
     'nav.features':'Features',
     'nav.comparison':'Comparison',
@@ -805,8 +932,8 @@ var I18N = {
     'nav.menu':'Menu',
     'hero.badge':'100% local • Windows, macOS, Linux • Annual license with updates',
     'hero.title':'Professional SEO crawler & AI site auditor — without $250/yr cloud subscriptions',
-    'hero.subtitle':'Scan up to 50,000 pages, find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs',
-    'hero.ctaDownload':'⬇️ Download Free (Demo up to 25 pages)',
+    'hero.subtitle':'Scan up to 50,000 pages (Agency plan), find 404s, orphan pages, cannibalization, and generate ready-to-use meta tags and Schema.org via local AI without paid cloud APIs',
+    'hero.ctaDownload':'⬇️ Download Free (Demo up to 3 pages)',
     'hero.ctaBuy':'🔑 Buy Annual License (from $29/year)',
     'hero.shotAlt':'Screenshot of SiteDoctor interface',
     'hero.shotCaption':'Live interface of SiteDoctor',
@@ -814,7 +941,7 @@ var I18N = {
     'benefits.eyebrow':'Features',
     'benefits.title':'6 main benefits for SEO specialists and site owners',
     'benefits.subtitle':'Everything you need for deep audits and organic growth — local, fast, no subscriptions.',
-    'b1.title':'Multithreaded crawler up to 50,000 pages',
+    'b1.title':'Multithreaded crawler (up to 50,000 pages on Agency)',
     'b1.desc':'+ Inlinks and click depth',
     'b2.title':'Smart search for growth points',
     'b2.desc':'orphan pages (Orphan), Internal PageRank, and cannibalization detector',
@@ -828,7 +955,7 @@ var I18N = {
     'b6.desc':'Excel (.xlsx), clean sitemap.xml, and Before → After comparison',
     'compare.eyebrow':'Comparison',
     'compare.title':'Honest comparison with competitors',
-    'compare.subtitle':'Save $200+ every year compared to Screaming Frog or cloud services with monthly billing, plus local AI and a lightweight Go engine. All updates for 12 months included.',
+    'compare.subtitle':'Lower cost than Screaming Frog ($259/year, publicly listed) and Netpeak Spider (from $312/year, publicly listed), plus local AI and a lightweight Go engine. All updates for 12 months included.',
     'compare.colFeature':'Parameter',
     'compare.colUs':'SiteDoctor ($29–$59 / year)',
     'compare.sf':'($259/year)',
@@ -842,15 +969,16 @@ var I18N = {
     'compare.priceUs':'$29–$59 / year (2 490–4 990 ₽ / year)',
     'compare.priceSF':'$259 / year',
     'compare.priceNS':'$312+ / year',
-    'compare.ramUs':'15 MB (Go)',
-    'compare.ramSF':'4–8 GB (Java)',
-    'compare.ramNS':'4–8 GB (Java)',
+    'compare.ramUs':'lightweight (Go)',
+    'compare.ramSF':'heavy (Java)',
+    'compare.ramNS':'heavy (Java)',
     'compare.easeUs':'Simple',
     'compare.easeSF':'Medium',
     'compare.easeNS':'Medium',
+    'compare.note':'* Competitor prices are publicly listed at the time of publication; check vendors\' sites for current pricing. Memory comparison is qualitative (Go vs Java), not a lab benchmark.',
     'dl.eyebrow':'Free Trial',
     'dl.title':'Free demo version download (Free Trial)',
-    'dl.subtitle':'Try full power locally. Demo — up to 25 pages.',
+    'dl.subtitle':'Try full power locally. Demo — up to 3 pages.',
     'dl.win':'Windows 10/11 • 64-bit',
     'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
     'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
@@ -862,13 +990,13 @@ var I18N = {
     'pricing.eyebrow':'Pricing',
     'pricing.note':'License for 1 year (365 days of updates and support)',
     'pricing.title':'Simple pricing — annual license',
-    'pricing.subtitle':'All updates for search engine and AI algorithm changes are included for 12 months. 5–8x cheaper than Screaming Frog ($259/year) or cloud services with monthly billing.',
+    'pricing.subtitle':'All updates for search engine and AI algorithm changes are included for 12 months. Lower cost than Screaming Frog ($259/year, publicly listed) or cloud services with monthly billing.',
     'p0.name':'Free Trial',
     'p0.per':'free',
     'p0.tag':'Try with no risk',
     'p0.f1':'Audit of 1 page without limit',
-    'p0.f2':'Crawler and list check up to 25 pages',
-    'p0.f3':'Basic audit',
+    'p0.f2':'Crawler and list check up to 3 pages',
+    'p0.f3':'Basic audit, reports with watermark',
     'p0.cta':'Download Free',
     'p1.badge':'Popular',
     'p1.name':'Freelancer',
@@ -903,9 +1031,33 @@ var I18N = {
     'faq.q3':'Is internet access needed?',
     'faq.a3':'To audit websites online, yes — to load pages of a site. The app itself runs locally and sends no data to the cloud. AI features via Ollama work fully offline on your computer — no paid cloud APIs and no per-token charges.',
     'faq.q4':'How is it different from Screaming Frog?',
-    'faq.a4':'An annual subscription 5–8x cheaper than Screaming Frog ($259/year), built-in local AI with no per-token charges, cannibalization detector, internal linking and donor suggestions, ready meta tags and Schema.org JSON-LD in 1 click, much lower memory usage (15 MB on Go vs 4–8 GB on Java), and a simpler interface. All updates for 12 months are included.',
+    'faq.a4':'An annual subscription cheaper than Screaming Frog ($259/year, publicly listed), built-in local AI with no per-token charges, cannibalization detector, internal linking and donor suggestions, ready meta tags and Schema.org JSON-LD in 1 click, much lower memory usage (lightweight Go engine vs heavy Java apps), and a simpler interface. All updates for 12 months are included.',
     'faq.q5':'How to get updates?',
     'faq.a5':'Updates are free for active licenses. Automatic update checks are not available yet: download the latest version from the releases page and replace the file — no reinstall needed, and license binding is preserved.',
+    'checkout.title':'Annual license checkout',
+    'checkout.sub':'Enter your email to bind the license and proceed to payment.',
+    'checkout.emailLabel':'Buyer email',
+    'checkout.emailHint':'The license will be bound to this email.',
+    'checkout.submit':'Proceed to payment',
+    'checkout.note':'Secure payment via Lava.top. After payment, your key will appear on this page.',
+    'checkout.errEmail':'Please enter a valid email address.',
+    'checkout.errGeneric':'Could not create the payment. Please try again.',
+    'checkout.errNetwork':'Network error. Check your connection and try again.',
+    'status.title':'Order status',
+    'status.pending':'Checking payment... This usually takes up to a minute.',
+    'status.paid':'Payment received! Your key is ready.',
+    'status.timeout':'Payment is not confirmed yet. If you already paid, refresh this page in a minute — the key will appear automatically.',
+    'status.error':'Could not check the order status.',
+    'status.keyLabel':'Your license key',
+    'status.copy':'📋 Copy key',
+    'status.copied':'Copied!',
+    'status.planLabel':'Plan:',
+    'status.expiresLabel':'Valid until:',
+    'status.days':'(365 days)',
+    'status.howtoTitle':'How to activate the key in the app',
+    'status.howto1':'Open SiteDoctor on your computer.',
+    'status.howto2':'Click “Enter key” / “License” in the app.',
+    'status.howto3':'Paste the key and click “Activate”.',
     'footer.by':'A product by',
     'footer.copy':'© 2026 Alderwork • 100% local',
     'footer.top':'Top ↑'
@@ -913,7 +1065,7 @@ var I18N = {
 
   es: {
     'meta.title':'SiteDoctor — rastreador SEO profesional y auditor web con IA',
-    'meta.description':'Escanea hasta 50.000 páginas, detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago. Licencia anual con actualizaciones.',
+    'meta.description':'Escanea hasta 50.000 páginas (plan Agency), detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago. Licencia anual con actualizaciones.',
     'nav.skip':'Saltar al contenido',
     'nav.features':'Funciones',
     'nav.comparison':'Comparación',
@@ -923,8 +1075,8 @@ var I18N = {
     'nav.menu':'Menú',
     'hero.badge':'100% local • Windows, macOS, Linux • Licencia anual con actualizaciones',
     'hero.title':'Rastreador SEO profesional y auditor web con IA — sin suscripciones en la nube de $250/año',
-    'hero.subtitle':'Escanea hasta 50.000 páginas, detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago',
-    'hero.ctaDownload':'⬇️ Descargar gratis (Demo hasta 25 págs.)',
+    'hero.subtitle':'Escanea hasta 50.000 páginas (plan Agency), detecta 404, páginas huérfanas, canibalización y genera metaetiquetas y Schema.org listos para usar con IA local, sin APIs en la nube de pago',
+    'hero.ctaDownload':'⬇️ Descargar gratis (Demo hasta 3 págs.)',
     'hero.ctaBuy':'🔑 Comprar licencia anual (desde $29/año)',
     'hero.shotAlt':'Captura de pantalla de SiteDoctor',
     'hero.shotCaption':'Interfaz real de SiteDoctor',
@@ -932,7 +1084,7 @@ var I18N = {
     'benefits.eyebrow':'Funciones',
     'benefits.title':'6 beneficios principales para especialistas SEO y dueños de sitios',
     'benefits.subtitle':'Todo lo que necesitas para auditorías profundas y crecimiento orgánico — local, rápido, sin suscripciones.',
-    'b1.title':'Rastreador multihilo hasta 50.000 páginas',
+    'b1.title':'Rastreador multihilo (hasta 50.000 páginas en Agency)',
     'b1.desc':'+ Inlinks y profundidad de clics',
     'b2.title':'Búsqueda inteligente de puntos de crecimiento',
     'b2.desc':'páginas huérfanas (Orphan), Internal PageRank y detector de canibalización',
@@ -946,7 +1098,7 @@ var I18N = {
     'b6.desc':'Excel (.xlsx), sitemap.xml limpio y comparación Antes → Después',
     'compare.eyebrow':'Comparación',
     'compare.title':'Comparación honesta con la competencia',
-    'compare.subtitle':'Ahorra más de $200 cada año frente a Screaming Frog o servicios en la nube con pago mensual, además de IA local y un motor Go ligero. Todas las actualizaciones durante 12 meses incluidas.',
+    'compare.subtitle':'Más económico que Screaming Frog ($259/año, precio público) y Netpeak Spider (desde $312/año, precio público), además de IA local y un motor Go ligero. Todas las actualizaciones durante 12 meses incluidas.',
     'compare.colFeature':'Parámetro',
     'compare.colUs':'SiteDoctor ($29–$59 / año)',
     'compare.sf':'($259/año)',
@@ -960,15 +1112,16 @@ var I18N = {
     'compare.priceUs':'$29–$59 / año (2 490–4 990 ₽ / año)',
     'compare.priceSF':'$259 / año',
     'compare.priceNS':'$312+ / año',
-    'compare.ramUs':'15 MB (Go)',
-    'compare.ramSF':'4–8 GB (Java)',
-    'compare.ramNS':'4–8 GB (Java)',
+    'compare.ramUs':'ligero (Go)',
+    'compare.ramSF':'pesado (Java)',
+    'compare.ramNS':'pesado (Java)',
     'compare.easeUs':'Simple',
     'compare.easeSF':'Media',
     'compare.easeNS':'Media',
+    'compare.note':'* Los precios de la competencia son públicos en el momento de la publicación; compruébalos en los sitios de los fabricantes. La comparación de memoria es cualitativa (Go vs Java), no un benchmark de laboratorio.',
     'dl.eyebrow':'Versión gratuita',
     'dl.title':'Descarga gratis de la versión demo (Versión gratuita)',
-    'dl.subtitle':'Prueba toda la potencia en local. Demo — hasta 25 páginas.',
+    'dl.subtitle':'Prueba toda la potencia en local. Demo — hasta 3 páginas.',
     'dl.win':'Windows 10/11 • 64-bit',
     'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
     'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
@@ -980,13 +1133,13 @@ var I18N = {
     'pricing.eyebrow':'Precios',
     'pricing.note':'Licencia por 1 año (365 días de actualizaciones y soporte)',
     'pricing.title':'Precios simples — licencia anual',
-    'pricing.subtitle':'La suscripción anual incluye todas las actualizaciones por cambios en algoritmos de buscadores e IA durante 12 meses. 5–8 veces más barato que Screaming Frog ($259/año) o servicios en la nube con pago mensual.',
+    'pricing.subtitle':'La suscripción anual incluye todas las actualizaciones por cambios en algoritmos de buscadores e IA durante 12 meses. Más económico que Screaming Frog ($259/año, precio público) o servicios en la nube con pago mensual.',
     'p0.name':'Versión gratuita',
     'p0.per':'gratis',
     'p0.tag':'Prueba sin riesgo',
     'p0.f1':'Auditoría de 1 página sin límite',
-    'p0.f2':'Rastreador y lista hasta 25 páginas',
-    'p0.f3':'Auditoría básica',
+    'p0.f2':'Rastreador y lista hasta 3 páginas',
+    'p0.f3':'Auditoría básica, informes con marca de agua',
     'p0.cta':'Descargar gratis',
     'p1.badge':'Popular',
     'p1.name':'Freelancer',
@@ -1021,9 +1174,33 @@ var I18N = {
     'faq.q3':'¿Se necesita internet?',
     'faq.a3':'Para auditar sitios en línea, sí — para cargar las páginas del sitio. La app funciona en local y no envía tus datos a la nube. Las funciones de IA con Ollama funcionan totalmente sin conexión en tu ordenador — sin APIs en la nube de pago ni cobro por tokens.',
     'faq.q4':'¿En qué se diferencia de Screaming Frog?',
-    'faq.a4':'Suscripción anual 5–8 veces más barata que Screaming Frog ($259/año), IA local integrada sin pago por tokens, detector de canibalización, sugerencias de enlazado y donantes, metaetiquetas listas y Schema.org JSON-LD en 1 clic, mucho menor consumo de memoria (15 MB en Go frente a 4–8 GB en Java) e interfaz más simple. Todas las actualizaciones durante 12 meses incluidas.',
+    'faq.a4':'Suscripción anual más económica que Screaming Frog ($259/año, precio público), IA local integrada sin pago por tokens, detector de canibalización, sugerencias de enlazado y donantes, metaetiquetas listas y Schema.org JSON-LD en 1 clic, mucho menor consumo de memoria (motor Go ligero frente a apps Java pesadas) e interfaz más simple. Todas las actualizaciones durante 12 meses incluidas.',
     'faq.q5':'¿Cómo obtener actualizaciones?',
     'faq.a5':'Las actualizaciones son gratis para licencias activas. Aún no hay comprobación automática de actualizaciones: descarga la versión más reciente desde la página de lanzamientos y reemplaza el archivo; no hace falta reinstalar y la vinculación de licencia se conserva.',
+    'checkout.title':'Compra de licencia anual',
+    'checkout.sub':'Introduce tu email para vincular la licencia y continuar al pago.',
+    'checkout.emailLabel':'Email del comprador',
+    'checkout.emailHint':'La licencia se vinculará a este email.',
+    'checkout.submit':'Ir al pago',
+    'checkout.note':'Pago seguro a través de Lava.top. Después del pago, la clave aparecerá en esta página.',
+    'checkout.errEmail':'Introduce un email válido.',
+    'checkout.errGeneric':'No se pudo crear el pago. Inténtalo de nuevo.',
+    'checkout.errNetwork':'Error de red. Comprueba la conexión e inténtalo de nuevo.',
+    'status.title':'Estado del pedido',
+    'status.pending':'Comprobando el pago... Normalmente tarda hasta un minuto.',
+    'status.paid':'¡Pago recibido! Tu clave está lista.',
+    'status.timeout':'El pago aún no se ha confirmado. Si ya pagaste, actualiza la página en un minuto: la clave aparecerá automáticamente.',
+    'status.error':'No se pudo comprobar el estado del pedido.',
+    'status.keyLabel':'Tu clave de licencia',
+    'status.copy':'📋 Copiar clave',
+    'status.copied':'¡Copiado!',
+    'status.planLabel':'Plan:',
+    'status.expiresLabel':'Válida hasta:',
+    'status.days':'(365 días)',
+    'status.howtoTitle':'Cómo activar la clave en el programa',
+    'status.howto1':'Abre SiteDoctor en tu ordenador.',
+    'status.howto2':'Haz clic en “Introducir clave” / “License” en el programa.',
+    'status.howto3':'Pega la clave y haz clic en “Activar”.',
     'footer.by':'Un producto de',
     'footer.copy':'© 2026 Alderwork • 100% local',
     'footer.top':'Arriba ↑'
@@ -1031,7 +1208,7 @@ var I18N = {
 
   de: {
     'meta.title':'SiteDoctor — professioneller SEO-Crawler & KI-Website-Audit',
-    'meta.description':'Scannen Sie bis zu 50.000 Seiten, finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs. Jahreslizenz mit Updates.',
+    'meta.description':'Scannen Sie bis zu 50.000 Seiten (Agency-Tarif), finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs. Jahreslizenz mit Updates.',
     'nav.skip':'Zum Inhalt springen',
     'nav.features':'Funktionen',
     'nav.comparison':'Vergleich',
@@ -1041,8 +1218,8 @@ var I18N = {
     'nav.menu':'Menü',
     'hero.badge':'100% lokal • Windows, macOS, Linux • Jahreslizenz mit Updates',
     'hero.title':'Professioneller SEO-Crawler & KI-Website-Audit — ohne Cloud-Abos für $250/Jahr',
-    'hero.subtitle':'Scannen Sie bis zu 50.000 Seiten, finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs',
-    'hero.ctaDownload':'⬇️ Kostenlos herunterladen (Demo bis 25 Seiten)',
+    'hero.subtitle':'Scannen Sie bis zu 50.000 Seiten (Agency-Tarif), finden Sie 404-Fehler, verwaiste Seiten und Kannibalisierung und generieren Sie fertige Meta-Tags und Schema.org mit lokaler KI ohne kostenpflichtige Cloud-APIs',
+    'hero.ctaDownload':'⬇️ Kostenlos herunterladen (Demo bis 3 Seiten)',
     'hero.ctaBuy':'🔑 Jahreslizenz kaufen (ab $29/Jahr)',
     'hero.shotAlt':'Screenshot der Oberfläche von SiteDoctor',
     'hero.shotCaption':'Live-Oberfläche von SiteDoctor',
@@ -1050,7 +1227,7 @@ var I18N = {
     'benefits.eyebrow':'Funktionen',
     'benefits.title':'6 wichtigste Vorteile für SEO-Spezialisten und Website-Betreiber',
     'benefits.subtitle':'Alles für tiefgehende Audits und organisches Wachstum — lokal, schnell, ohne Cloud-Abos.',
-    'b1.title':'Multithread-Crawler für bis zu 50.000 Seiten',
+    'b1.title':'Multithread-Crawler (bis zu 50.000 Seiten im Agency-Tarif)',
     'b1.desc':'+ Inlinks und Klicktiefe',
     'b2.title':'Intelligente Suche nach Wachstumspunkten',
     'b2.desc':'Verwaiste Seiten (Orphan), Internal PageRank und Kannibalisierungs-Detektor',
@@ -1064,7 +1241,7 @@ var I18N = {
     'b6.desc':'Excel (.xlsx), saubere sitemap.xml und Vergleich „Vorher → Nachher“',
     'compare.eyebrow':'Vergleich',
     'compare.title':'Ehrlicher Vergleich mit Wettbewerbern',
-    'compare.subtitle':'Sparen Sie über $200 jedes Jahr im Vergleich zu Screaming Frog oder Cloud-Diensten mit monatlicher Abrechnung, plus lokale KI und leichtgewichtige Go-Engine. Alle Updates für 12 Monate inklusive.',
+    'compare.subtitle':'Günstiger als Screaming Frog ($259/Jahr, öffentlich gelisteter Preis) und Netpeak Spider (ab $312/Jahr, öffentlich gelisteter Preis), plus lokale KI und leichtgewichtige Go-Engine. Alle Updates für 12 Monate inklusive.',
     'compare.colFeature':'Parameter',
     'compare.colUs':'SiteDoctor ($29–$59 / Jahr)',
     'compare.sf':'($259/Jahr)',
@@ -1078,15 +1255,16 @@ var I18N = {
     'compare.priceUs':'$29–$59 / Jahr (2 490–4 990 ₽ / Jahr)',
     'compare.priceSF':'$259 / Jahr',
     'compare.priceNS':'$312+ / Jahr',
-    'compare.ramUs':'15 MB (Go)',
-    'compare.ramSF':'4–8 GB (Java)',
-    'compare.ramNS':'4–8 GB (Java)',
+    'compare.ramUs':'leicht (Go)',
+    'compare.ramSF':'schwer (Java)',
+    'compare.ramNS':'schwer (Java)',
     'compare.easeUs':'Einfach',
     'compare.easeSF':'Mittel',
     'compare.easeNS':'Mittel',
+    'compare.note':'* Wettbewerberpreise sind öffentlich zum Zeitpunkt der Veröffentlichung; prüfen Sie die aktuellen Preise auf den Herstellerseiten. Der Speichervergleich ist qualitativ (Go vs Java), kein Labor-Benchmark.',
     'dl.eyebrow':'Kostenlose Demo',
     'dl.title':'Kostenlose Demo-Version herunterladen',
-    'dl.subtitle':'Testen Sie die volle Leistung lokal. Demo — bis zu 25 Seiten.',
+    'dl.subtitle':'Testen Sie die volle Leistung lokal. Demo — bis zu 3 Seiten.',
     'dl.win':'Windows 10/11 • 64-bit',
     'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
     'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
@@ -1098,13 +1276,13 @@ var I18N = {
     'pricing.eyebrow':'Preise',
     'pricing.note':'Lizenz für 1 Jahr (365 Tage Updates und Support)',
     'pricing.title':'Einfache Preise — Jahreslizenz',
-    'pricing.subtitle':'Im Jahresabo sind alle Updates für Änderungen von Suchmaschinen- und KI-Algorithmen enthalten. 5–8x günstiger als Screaming Frog ($259/Jahr) oder Cloud-Dienste mit monatlicher Abrechnung.',
+    'pricing.subtitle':'Im Jahresabo sind alle Updates für Änderungen von Suchmaschinen- und KI-Algorithmen enthalten. Günstiger als Screaming Frog ($259/Jahr, öffentlich gelisteter Preis) oder Cloud-Dienste mit monatlicher Abrechnung.',
     'p0.name':'Kostenloser Start',
     'p0.per':'kostenlos',
     'p0.tag':'Risikofrei testen',
     'p0.f1':'Audit von 1 Seite ohne Limit',
-    'p0.f2':'Crawler und Listenprüfung bis 25 Seiten',
-    'p0.f3':'Basis-Audit',
+    'p0.f2':'Crawler und Listenprüfung bis 3 Seiten',
+    'p0.f3':'Basis-Audit, Berichte mit Wasserzeichen',
     'p0.cta':'Kostenlos herunterladen',
     'p1.badge':'Beliebt',
     'p1.name':'Freelancer',
@@ -1139,10 +1317,33 @@ var I18N = {
     'faq.q3':'Benötige ich Internet?',
     'faq.a3':'Für das Audit von Websites im Internet — ja, um Seiten zu laden. Die App selbst läuft lokal und sendet keine Daten in die Cloud. KI-Funktionen über Ollama arbeiten vollständig offline auf Ihrem Computer — ohne kostenpflichtige Cloud-APIs und ohne Token-Gebühren.',
     'faq.q4':'Worin unterscheidet es sich von Screaming Frog?',
-    'faq.a4':'Jahresabo 5–8x günstiger als Screaming Frog ($259/Jahr), integrierte lokale KI ohne Token-Gebühren, Kannibalisierungs-Detektor, Verlinkungs- und Donor-Vorschläge, fertige Meta-Tags und Schema.org JSON-LD mit 1 Klick, deutlich weniger RAM (15 MB in Go vs. 4–8 GB in Java) und eine einfachere Oberfläche. Alle Updates für 12 Monate sind inklusive.',
+    'faq.a4':'Jahresabo günstiger als Screaming Frog ($259/Jahr, öffentlich gelisteter Preis), integrierte lokale KI ohne Token-Gebühren, Kannibalisierungs-Detektor, Verlinkungs- und Donor-Vorschläge, fertige Meta-Tags und Schema.org JSON-LD mit 1 Klick, deutlich weniger RAM (leichtgewichtige Go-Engine statt schwerer Java-Apps) und eine einfachere Oberfläche. Alle Updates für 12 Monate sind inklusive.',
     'faq.q5':'Wie erhalte ich Updates?',
     'faq.a5':'Das Jahresabo enthält alle Updates für 12 Monate: Verbesserungen, neue Funktionen und Anpassungen an Änderungen von Suchmaschinen- und KI-Algorithmen. Die App prüft auf neue Versionen und bietet den Download an; keine Neuinstallation nötig — einfach die Datei ersetzen. Verlängerung mit 1 Klick.',
-    'footer.by':'Ein Produkt von',
+    'checkout.title':'Jahreslizenz kaufen',
+    'checkout.sub':'Geben Sie Ihre E-Mail ein, um die Lizenz zuzuordnen, und gehen Sie zur Zahlung.',
+    'checkout.emailLabel':'Käufer-E-Mail',
+    'checkout.emailHint':'Die Lizenz wird an diese E-Mail gebunden.',
+    'checkout.submit':'Zur Zahlung',
+    'checkout.note':'Sichere Zahlung über Lava.top. Nach der Zahlung erscheint der Schlüssel auf dieser Seite.',
+    'checkout.errEmail':'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+    'checkout.errGeneric':'Zahlung konnte nicht erstellt werden. Bitte erneut versuchen.',
+    'checkout.errNetwork':'Netzwerkfehler. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
+    'status.title':'Bestellstatus',
+    'status.pending':'Zahlung wird geprüft... Das dauert normalerweise bis zu einer Minute.',
+    'status.paid':'Zahlung erhalten! Ihr Schlüssel ist bereit.',
+    'status.timeout':'Die Zahlung ist noch nicht bestätigt. Wenn Sie bereits bezahlt haben, aktualisieren Sie die Seite in einer Minute — der Schlüssel erscheint automatisch.',
+    'status.error':'Bestellstatus konnte nicht geprüft werden.',
+    'status.keyLabel':'Ihr Lizenzschlüssel',
+    'status.copy':'📋 Schlüssel kopieren',
+    'status.copied':'Kopiert!',
+    'status.planLabel':'Tarif:',
+    'status.expiresLabel':'Gültig bis:',
+    'status.days':'(365 Tage)',
+    'status.howtoTitle':'So aktivieren Sie den Schlüssel im Programm',
+    'status.howto1':'Öffnen Sie SiteDoctor auf Ihrem Computer.',
+    'status.howto2':'Klicken Sie im Programm auf „Schlüssel eingeben“ / „License“.',
+    'status.howto3':'Fügen Sie den Schlüssel ein und klicken Sie auf „Aktivieren“.',
     'footer.by':'Ein Produkt von',
     'footer.copy':'© 2026 Alderwork • 100% lokal',
     'footer.top':'Nach oben ↑'
@@ -1150,7 +1351,7 @@ var I18N = {
 
   pt: {
     'meta.title':'SiteDoctor — rastreador SEO profissional e auditor de site com IA',
-    'meta.description':'Escaneie até 50.000 páginas, encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem. Licença anual com atualizações.',
+    'meta.description':'Escaneie até 50.000 páginas (plano Agency), encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem. Licença anual com atualizações.',
     'nav.skip':'Pular para o conteúdo',
     'nav.features':'Recursos',
     'nav.comparison':'Comparação',
@@ -1160,8 +1361,8 @@ var I18N = {
     'nav.menu':'Menu',
     'hero.badge':'100% local • Windows, macOS, Linux • Licença anual com atualizações',
     'hero.title':'Rastreador SEO profissional e auditor de site com IA — sem assinaturas na nuvem de $250/ano',
-    'hero.subtitle':'Escaneie até 50.000 páginas, encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem',
-    'hero.ctaDownload':'⬇️ Baixar grátis (Demo até 25 páginas)',
+    'hero.subtitle':'Escaneie até 50.000 páginas (plano Agency), encontre 404, páginas órfãs, canibalização e gere meta tags e Schema.org prontos com IA local, sem APIs pagas na nuvem',
+    'hero.ctaDownload':'⬇️ Baixar grátis (Demo até 3 páginas)',
     'hero.ctaBuy':'🔑 Comprar licença anual (a partir de $29/ano)',
     'hero.shotAlt':'Captura de tela do SiteDoctor',
     'hero.shotCaption':'Interface real do SiteDoctor',
@@ -1169,7 +1370,7 @@ var I18N = {
     'benefits.eyebrow':'Recursos',
     'benefits.title':'6 principais benefícios para especialistas em SEO e donos de sites',
     'benefits.subtitle':'Tudo para auditorias profundas e crescimento orgânico — local, rápido, sem assinaturas mensais na nuvem.',
-    'b1.title':'Rastreador multithread até 50.000 páginas',
+    'b1.title':'Rastreador multithread (até 50.000 páginas no Agency)',
     'b1.desc':'+ Inlinks e profundidade de cliques',
     'b2.title':'Busca inteligente por pontos de crescimento',
     'b2.desc':'páginas órfãs (Orphan), Internal PageRank e detector de canibalização',
@@ -1183,7 +1384,7 @@ var I18N = {
     'b6.desc':'Excel (.xlsx), sitemap.xml limpo e comparação Antes → Depois',
     'compare.eyebrow':'Comparação',
     'compare.title':'Comparação honesta com concorrentes',
-    'compare.subtitle':'Economize mais de $200 todo ano em comparação com Screaming Frog ou serviços em nuvem com cobrança mensal, além de IA local e motor Go leve. Todas as atualizações por 12 meses incluídas.',
+    'compare.subtitle':'Mais barato que Screaming Frog ($259/ano, preço público) e Netpeak Spider (a partir de $312/ano, preço público), além de IA local e motor Go leve. Todas as atualizações por 12 meses incluídas.',
     'compare.colFeature':'Parâmetro',
     'compare.colUs':'SiteDoctor ($29–$59 / ano)',
     'compare.sf':'($259/ano)',
@@ -1197,15 +1398,16 @@ var I18N = {
     'compare.priceUs':'$29–$59 / ano (2 490–4 990 ₽ / ano)',
     'compare.priceSF':'$259 / ano',
     'compare.priceNS':'$312+ / ano',
-    'compare.ramUs':'15 MB (Go)',
-    'compare.ramSF':'4–8 GB (Java)',
-    'compare.ramNS':'4–8 GB (Java)',
+    'compare.ramUs':'leve (Go)',
+    'compare.ramSF':'pesado (Java)',
+    'compare.ramNS':'pesado (Java)',
     'compare.easeUs':'Simples',
     'compare.easeSF':'Média',
     'compare.easeNS':'Média',
+    'compare.note':'* Os preços dos concorrentes são públicos no momento da publicação; verifique os sites dos fabricantes. A comparação de memória é qualitativa (Go vs Java), não um benchmark de laboratório.',
     'dl.eyebrow':'Versão gratuita',
     'dl.title':'Download grátis da versão demo (Versão gratuita)',
-    'dl.subtitle':'Experimente todo o poder localmente. Demo — até 25 páginas.',
+    'dl.subtitle':'Experimente todo o poder localmente. Demo — até 3 páginas.',
     'dl.win':'Windows 10/11 • 64-bit',
     'dl.macArmLabel':'macOS Apple Silicon (M1–M4)',
     'dl.macArm':'macOS 11+ • Apple Silicon (M1–M4)',
@@ -1217,13 +1419,13 @@ var I18N = {
     'pricing.eyebrow':'Preços',
     'pricing.note':'Licença por 1 ano (365 dias de atualizações e suporte)',
     'pricing.title':'Preços simples — licença anual',
-    'pricing.subtitle':'A assinatura anual inclui todas as atualizações para mudanças em algoritmos de buscadores e IA por 12 meses. 5–8x mais barato que Screaming Frog ($259/ano) ou serviços em nuvem com cobrança mensal.',
+    'pricing.subtitle':'A assinatura anual inclui todas as atualizações para mudanças em algoritmos de buscadores e IA por 12 meses. Mais barato que Screaming Frog ($259/ano, preço público) ou serviços em nuvem com cobrança mensal.',
     'p0.name':'Início grátis',
     'p0.per':'grátis',
     'p0.tag':'Teste sem risco',
     'p0.f1':'Auditoria de 1 página sem limite',
-    'p0.f2':'Rastreador e lista até 25 páginas',
-    'p0.f3':'Auditoria básica',
+    'p0.f2':'Rastreador e lista até 3 páginas',
+    'p0.f3':'Auditoria básica, relatórios com marca d\'água',
     'p0.cta':'Baixar grátis',
     'p1.badge':'Popular',
     'p1.name':'Freelancer',
@@ -1258,10 +1460,33 @@ var I18N = {
     'faq.q3':'Preciso de internet?',
     'faq.a3':'Para auditar sites online, sim — para carregar as páginas. O próprio app roda localmente e não envia seus dados para a nuvem. Os recursos de IA via Ollama funcionam totalmente offline no seu computador — sem APIs pagas na nuvem e sem cobrança por tokens.',
     'faq.q4':'Qual a diferença para o Screaming Frog?',
-    'faq.a4':'Assinatura anual 5–8x mais barata que o Screaming Frog ($259/ano), IA local integrada sem cobrança por tokens, detector de canibalização, sugestões de linkagem e doadores, meta tags prontas e Schema.org JSON-LD em 1 clique, uso de memória muito menor (15 MB em Go vs 4–8 GB em Java) e interface mais simples. Todas as atualizações por 12 meses incluídas.',
+    'faq.a4':'Assinatura anual mais barata que o Screaming Frog ($259/ano, preço público), IA local integrada sem cobrança por tokens, detector de canibalização, sugestões de linkagem e doadores, meta tags prontas e Schema.org JSON-LD em 1 clique, uso de memória muito menor (motor Go leve vs apps Java pesadas) e interface mais simples. Todas as atualizações por 12 meses incluídas.',
     'faq.q5':'Como receber atualizações?',
     'faq.a5':'A assinatura anual inclui todas as atualizações por 12 meses: melhorias, novos recursos e adaptações a mudanças em algoritmos de buscadores e IA. O app verifica novas versões e oferece o download; não é preciso reinstalar — basta substituir o arquivo. Renovação em 1 clique.',
-    'footer.by':'A product by',
+    'checkout.title':'Comprar licença anual',
+    'checkout.sub':'Digite seu email para vincular a licença e seguir para o pagamento.',
+    'checkout.emailLabel':'Email do comprador',
+    'checkout.emailHint':'A licença será vinculada a este email.',
+    'checkout.submit':'Ir para o pagamento',
+    'checkout.note':'Pagamento seguro via Lava.top. Após o pagamento, a chave aparecerá nesta página.',
+    'checkout.errEmail':'Digite um email válido.',
+    'checkout.errGeneric':'Não foi possível criar o pagamento. Tente novamente.',
+    'checkout.errNetwork':'Erro de rede. Verifique a conexão e tente novamente.',
+    'status.title':'Status do pedido',
+    'status.pending':'Verificando o pagamento... Normalmente leva até um minuto.',
+    'status.paid':'Pagamento recebido! Sua chave está pronta.',
+    'status.timeout':'O pagamento ainda não foi confirmado. Se você já pagou, atualize a página em um minuto — a chave aparecerá automaticamente.',
+    'status.error':'Não foi possível verificar o status do pedido.',
+    'status.keyLabel':'Sua chave de licença',
+    'status.copy':'📋 Copiar chave',
+    'status.copied':'Copiado!',
+    'status.planLabel':'Plano:',
+    'status.expiresLabel':'Válido até:',
+    'status.days':'(365 dias)',
+    'status.howtoTitle':'Como ativar a chave no programa',
+    'status.howto1':'Abra o SiteDoctor no seu computador.',
+    'status.howto2':'Clique em “Inserir chave” / “License” no programa.',
+    'status.howto3':'Cole a chave e clique em “Ativar”.',
     'footer.by':'Um produto da',
     'footer.copy':'© 2026 Alderwork • 100% local',
     'footer.top':'Topo ↑'
@@ -1370,6 +1595,289 @@ document.addEventListener('click', function(e){
 
 /* Init */
 applyLang(detectLang());
+
+/* ==================== Checkout + order status ==================== */
+var API_BASE = 'https://api.sitedoctor.top';
+var PAYMENT_KEY = 'sitedoctor_last_payment_id';
+var PLAN_PRICES = {
+  freelancer: { RUB: '2 990 ₽', USD: '$29' },
+  agency:     { RUB: '4 990 ₽', USD: '$59' }
+};
+var PLAN_NAMES = { freelancer: 'Freelancer', agency: 'Agency' };
+
+var checkoutState = { plan: 'freelancer', currency: 'RUB', loading: false };
+var statusState = { timer: null, startedAt: 0, paymentId: null };
+
+function $(id){ return document.getElementById(id); }
+function show(el, on){ if(el) el.style.display = on ? '' : 'none'; }
+
+function openOverlay(id){
+  var el=$(id); if(!el) return;
+  el.classList.add('open');
+  el.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeOverlay(id){
+  var el=$(id); if(!el) return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden','true');
+  if(!$('checkoutOverlay').classList.contains('open') && !$('statusOverlay').classList.contains('open')){
+    document.body.style.overflow='';
+  }
+}
+
+function setCheckoutError(msg){
+  var el=$('checkoutError');
+  if(!el) return;
+  el.textContent = msg || '';
+  if(msg) el.classList.add('show'); else el.classList.remove('show');
+}
+
+function updateCheckoutUI(){
+  var plan = checkoutState.plan;
+  var cur = checkoutState.currency;
+  $('checkoutPlanBadge').textContent = PLAN_NAMES[plan] || plan;
+  $('checkoutPrice').innerHTML = (PLAN_PRICES[plan] ? PLAN_PRICES[plan][cur] : '') + ' <small>/ ' + (cur === 'RUB' ? (current==='ru'?'год':current==='de'?'Jahr':current==='es'?'año':current==='pt'?'ano':'year') : (current==='ru'?'год':current==='de'?'Jahr':current==='es'?'año':current==='pt'?'ano':'year')) + '</small>';
+  var btns = document.querySelectorAll('.currency-toggle button[data-currency]');
+  for(var i=0;i<btns.length;i++){
+    var on = btns[i].getAttribute('data-currency') === cur;
+    btns[i].classList.toggle('active', on);
+  }
+  setCheckoutError('');
+}
+
+function openCheckout(plan){
+  checkoutState.plan = (plan === 'agency') ? 'agency' : 'freelancer';
+  checkoutState.loading = false;
+  $('checkoutSubmit').disabled = false;
+  $('checkoutSubmit').textContent = t('checkout.submit');
+  updateCheckoutUI();
+  openOverlay('checkoutOverlay');
+  var email=$('checkoutEmail');
+  if(email && !email.value){
+    try{ var saved=localStorage.getItem('sitedoctor_last_email'); if(saved) email.value=saved; }catch(e){}
+  }
+  setTimeout(function(){ if($('checkoutEmail')) $('checkoutEmail').focus(); }, 60);
+}
+
+function closeCheckout(){ closeOverlay('checkoutOverlay'); }
+
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'').trim()); }
+
+async function submitCheckout(e){
+  e.preventDefault();
+  if(checkoutState.loading) return;
+  setCheckoutError('');
+  var email = String(($('checkoutEmail').value||'')).trim();
+  if(!validEmail(email)){
+    setCheckoutError(t('checkout.errEmail'));
+    $('checkoutEmail').focus();
+    return;
+  }
+  checkoutState.loading = true;
+  var btn=$('checkoutSubmit');
+  btn.disabled = true;
+  btn.textContent = '...';
+  try{ localStorage.setItem('sitedoctor_last_email', email); }catch(err){}
+  try{
+    var resp = await fetch(API_BASE + '/api/lava/create-invoice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: email, plan: checkoutState.plan, currency: checkoutState.currency })
+    });
+    var data = null;
+    try{ data = await resp.json(); }catch(_){ data = null; }
+    if(!resp.ok || !data || data.ok !== true){
+      var msg = (data && (data.message || data.error)) ? String(data.message || data.error) : t('checkout.errGeneric');
+      if(data && data.error === 'INVALID_EMAIL') msg = t('checkout.errEmail');
+      setCheckoutError(msg);
+      return;
+    }
+    var paymentId = String(data.payment_id || '').trim();
+    var checkoutUrl = String(data.checkout_url || data.paymentUrl || data.payment_url || '').trim();
+    if(paymentId){ try{ localStorage.setItem(PAYMENT_KEY, paymentId); }catch(err){} }
+    if(checkoutUrl){
+      window.location.href = checkoutUrl;
+      return;
+    }
+    setCheckoutError(t('checkout.errGeneric'));
+  }catch(err){
+    setCheckoutError(t('checkout.errNetwork'));
+  }finally{
+    checkoutState.loading = false;
+    btn.disabled = false;
+    btn.textContent = t('checkout.submit');
+  }
+}
+
+/* Status modal */
+function stopPolling(){ if(statusState.timer){ clearInterval(statusState.timer); statusState.timer=null; } }
+function closeStatus(){ stopPolling(); closeOverlay('statusOverlay'); }
+
+function showStatusLoading(text){
+  $('statusTitle').textContent = t('status.title');
+  $('statusText').textContent = text || t('status.pending');
+  show($('statusSpinner'), true);
+  show($('statusIcon'), false);
+  $('statusError').classList.remove('show');
+  $('statusError').textContent='';
+  show($('licenseBlock'), false);
+}
+
+function showStatusError(text){
+  show($('statusSpinner'), false);
+  var icon=$('statusIcon'); icon.textContent='!'; icon.className='status-icon bad'; show(icon, true);
+  var err=$('statusError'); err.textContent=text||t('status.error'); err.classList.add('show');
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  try{
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString(current==='ru'?'ru-RU':current==='es'?'es-ES':current==='de'?'de-DE':current==='pt'?'pt-BR':'en-US', {year:'numeric',month:'long',day:'numeric'});
+  }catch(e){ return String(iso); }
+}
+
+function planLabel(plan){
+  if(plan==='freelancer') return 'Freelancer';
+  if(plan==='agency') return 'Agency';
+  return plan || '—';
+}
+
+function showPaid(data){
+  stopPolling();
+  show($('statusSpinner'), false);
+  var icon=$('statusIcon'); icon.textContent='✓'; icon.className='status-icon ok'; show(icon, true);
+  $('statusText').textContent = t('status.paid');
+  $('statusError').classList.remove('show');
+  $('licenseKeyValue').textContent = data.license_key || '—';
+  $('statusPlan').textContent = planLabel(data.plan);
+  $('statusExpires').textContent = fmtDate(data.expires_at);
+  show($('licenseBlock'), true);
+}
+
+async function pollOrderOnce(){
+  var paymentId = statusState.paymentId;
+  if(!paymentId) return;
+  try{
+    var resp = await fetch(API_BASE + '/api/order-status?payment_id=' + encodeURIComponent(paymentId), { headers: { 'Accept': 'application/json' }});
+    var data = null;
+    try{ data = await resp.json(); }catch(_){ data=null; }
+    if(!resp.ok || !data || data.ok !== true){
+      if(Date.now() - statusState.startedAt > 120000){
+        stopPolling();
+        showStatusError(t('status.error'));
+      }
+      return;
+    }
+    if(data.status === 'paid' && data.license_key){
+      showPaid(data);
+      return;
+    }
+    if(Date.now() - statusState.startedAt > 120000){
+      stopPolling();
+      show($('statusSpinner'), false);
+      show($('statusIcon'), false);
+      $('statusError').textContent = t('status.timeout');
+      $('statusError').classList.add('show');
+      $('statusText').textContent = t('status.title');
+      return;
+    }
+    $('statusText').textContent = t('status.pending');
+  }catch(e){
+    if(Date.now() - statusState.startedAt > 120000){
+      stopPolling();
+      showStatusError(t('status.errNetwork') || t('status.error'));
+    }
+  }
+}
+
+function openStatus(paymentId){
+  statusState.paymentId = String(paymentId||'').trim();
+  if(!statusState.paymentId) return;
+  stopPolling();
+  showStatusLoading(t('status.pending'));
+  openOverlay('statusOverlay');
+  statusState.startedAt = Date.now();
+  pollOrderOnce();
+  statusState.timer = setInterval(pollOrderOnce, 3000);
+}
+
+async function copyLicenseKey(){
+  var key = ($('licenseKeyValue').textContent || '').trim();
+  if(!key || key === '—') return;
+  var btn = $('copyKeyBtn');
+  try{
+    await navigator.clipboard.writeText(key);
+  }catch(e){
+    var ta=document.createElement('textarea'); ta.value=key; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(_){ } document.body.removeChild(ta);
+  }
+  var old = t('status.copy');
+  btn.textContent = t('status.copied');
+  setTimeout(function(){ btn.textContent = t('status.copy'); }, 1600);
+}
+
+/* Wire up */
+document.addEventListener('click', function(e){
+  var buy = e.target && e.target.closest ? e.target.closest('#buy-freelancer, #buy-agency') : null;
+  if(buy){
+    e.preventDefault();
+    openCheckout(buy.id === 'buy-agency' ? 'agency' : 'freelancer');
+    return;
+  }
+  if(e.target && e.target.closest && e.target.closest('#checkoutClose')){ closeCheckout(); return; }
+  if(e.target && e.target.closest && e.target.closest('#statusClose')){ closeStatus(); return; }
+  if(e.target === $('checkoutOverlay')){ closeCheckout(); return; }
+  if(e.target === $('statusOverlay')){ closeStatus(); return; }
+  var curBtn = e.target && e.target.closest ? e.target.closest('.currency-toggle button[data-currency]') : null;
+  if(curBtn){
+    checkoutState.currency = curBtn.getAttribute('data-currency') === 'USD' ? 'USD' : 'RUB';
+    updateCheckoutUI();
+    return;
+  }
+  if(e.target && e.target.closest && e.target.closest('#copyKeyBtn')){ copyLicenseKey(); return; }
+});
+
+$('checkoutForm').addEventListener('submit', submitCheckout);
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    if($('statusOverlay').classList.contains('open')) closeStatus();
+    else if($('checkoutOverlay').classList.contains('open')) closeCheckout();
+  }
+});
+
+/* Re-apply dynamic modal texts on language switch */
+var _origApplyLang = applyLang;
+applyLang = function(lang){
+  _origApplyLang(lang);
+  if($('checkoutOverlay').classList.contains('open')) updateCheckoutUI();
+  if($('checkoutSubmit') && !checkoutState.loading) $('checkoutSubmit').textContent = t('checkout.submit');
+  if($('copyKeyBtn') && $('licenseBlock').style.display !== 'none') $('copyKeyBtn').textContent = t('status.copy');
+  // refresh status text if pending
+  if($('statusOverlay').classList.contains('open') && $('licenseBlock').style.display === 'none' && !$('statusError').classList.contains('show')){
+    $('statusText').textContent = t('status.pending');
+  }
+};
+
+/* Return from payment */
+(function(){
+  var params = new URLSearchParams(window.location.search || '');
+  var paymentId = (params.get('payment_id') || '').trim();
+  var status = (params.get('status') || '').trim().toLowerCase();
+  if(!paymentId && status === 'success'){
+    try{ paymentId = (localStorage.getItem(PAYMENT_KEY) || '').trim(); }catch(e){}
+  }
+  if(paymentId){
+    openStatus(paymentId);
+    // clean URL (keep hash)
+    try{
+      var clean = window.location.pathname + (window.location.hash || '');
+      window.history.replaceState({}, document.title, clean);
+    }catch(e){}
+  }
+})();
 
 })();
 </script>
